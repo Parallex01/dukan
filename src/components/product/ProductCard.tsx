@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 
 import ProductPrice from "./ProductPrice";
@@ -5,6 +6,9 @@ import WishlistButton from "./WishlistButton";
 
 import CampaignImage from
   "@/components/shared/CampaignImage";
+
+import { isUnsplashImage } from "@/data/unsplash";
+import { cn } from "@/lib/utils";
 
 import type { Product } from "@/types/product";
 
@@ -15,8 +19,14 @@ interface ProductCardProps {
 export default function ProductCard({
   product,
 }: ProductCardProps) {
+  const image = product.images[0] ?? "";
+
+  const isRemoteImage = isUnsplashImage(image);
+
   return (
     <article className="group min-w-0">
+      {/* Product image */}
+
       <div
         className="
           relative isolate
@@ -30,26 +40,34 @@ export default function ProductCard({
           aria-label={`Discover ${product.name}`}
           className="absolute inset-0"
         >
-          {product.imageReady &&
-          product.images[0] ? (
+          {product.imageReady && image ? (
             <CampaignImage
-              src={product.images[0]}
+              src={image}
               alt={product.name}
               background="transparent"
-              fit="cover"
+              fit={
+                isRemoteImage
+                  ? "cover"
+                  : "contain"
+              }
               sizes="
                 (max-width: 640px) 50vw,
                 (max-width: 1024px) 33vw,
                 25vw
               "
               className="h-full w-full"
-              imageClassName="
-                p-5 sm:p-8 lg:p-12
-                transition-transform
-                duration-700
-                group-hover:scale-105
-                motion-reduce:transform-none
-              "
+              imageClassName={cn(
+                `
+                  object-center
+                  transition-transform
+                  duration-700
+                  group-hover:scale-105
+                  motion-reduce:transform-none
+                `,
+                isRemoteImage
+                  ? "p-0"
+                  : "p-5 sm:p-8 lg:p-12"
+              )}
             />
           ) : (
             <div
@@ -73,6 +91,8 @@ export default function ProductCard({
             </div>
           )}
 
+          {/* Product discovery hover */}
+
           <div
             className="
               absolute inset-x-0 bottom-0
@@ -91,6 +111,8 @@ export default function ProductCard({
           </div>
         </Link>
 
+        {/* Wishlist button */}
+
         <div
           className="
             absolute right-3 top-3
@@ -108,6 +130,8 @@ export default function ProductCard({
           />
         </div>
       </div>
+
+      {/* Product information */}
 
       <Link
         href={`/products/${product.slug}/`}

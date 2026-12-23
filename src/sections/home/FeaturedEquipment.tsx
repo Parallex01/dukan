@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -17,10 +18,13 @@ import {
 } from "lucide-react";
 
 import Container from "@/components/ui/Container";
+
 import CampaignImage from
   "@/components/shared/CampaignImage";
 
 import { featuredEquipment } from "@/data/home";
+import { isUnsplashImage } from "@/data/unsplash";
+import { cn } from "@/lib/utils";
 
 const currency = new Intl.NumberFormat(
   "en-IN",
@@ -205,92 +209,117 @@ export default function FeaturedEquipment() {
               md:-ml-6
             "
           >
-            {featuredEquipment.map((product) => (
-              <article
-                key={product.id}
-                className="
-                  min-w-0
-                  flex-[0_0_72%]
-                  pl-4
-                  sm:flex-[0_0_45%]
-                  md:pl-6
-                  lg:flex-[0_0_31%]
-                  xl:flex-[0_0_25%]
-                "
-              >
-                <Link
-                  href={product.href}
-                  className="group block"
+            {featuredEquipment.map((product) => {
+              const isRemoteImage =
+                isUnsplashImage(product.image);
+
+              return (
+                <article
+                  key={product.id}
+                  className="
+                    min-w-0
+                    flex-[0_0_72%]
+                    pl-4
+                    sm:flex-[0_0_45%]
+                    md:pl-6
+                    lg:flex-[0_0_31%]
+                    xl:flex-[0_0_25%]
+                  "
                 >
-                  <CampaignImage
-                    src={product.image}
-                    alt={product.name}
-                    background="#F1F3F0"
-                    className="aspect-[4/5]"
-                    fit="contain"
-                    imageClassName="
-                      p-7
-                      transition-transform
-                      duration-700
-                      ease-luxury
-                      group-hover:scale-[1.07]
-                    "
-                    sizes="
-                      (max-width: 639px) 72vw,
-                      (max-width: 1023px) 45vw,
-                      25vw
-                    "
-                  />
+                  <Link
+                    href={product.href}
+                    className="group block"
+                  >
+                    {/* Product photograph */}
 
-                  <div className="pt-5">
-                    <p
+                    <CampaignImage
+                      src={product.image}
+                      alt={product.name}
+                      background="#F1F3F0"
                       className="
-                        font-interface
-                        text-sm
-                        text-field-muted
+                        relative
+                        aspect-[4/5]
+                        w-full
+                        overflow-hidden
                       "
-                    >
-                      {product.category}
-                    </p>
+                      fit={
+                        isRemoteImage
+                          ? "cover"
+                          : "contain"
+                      }
+                      imageClassName={cn(
+                        `
+                          h-full
+                          w-full
+                          object-center
+                          transition-transform
+                          duration-700
+                          ease-luxury
+                          group-hover:scale-[1.07]
+                        `,
+                        isRemoteImage
+                          ? "p-0"
+                          : "p-7"
+                      )}
+                      sizes="
+                        (max-width: 639px) 72vw,
+                        (max-width: 1023px) 45vw,
+                        25vw
+                      "
+                    />
 
-                    <h3
-                      className="
-                        mt-2
-                        font-interface
-                        text-xl
-                        font-medium
-                        leading-tight
-                        transition-colors
-                        group-hover:text-field-burgundy
-                      "
-                    >
-                      {product.name}
-                    </h3>
+                    {/* Product information */}
 
-                    <p
-                      className="
-                        mt-2
-                        text-sm
-                        leading-relaxed
-                        text-field-muted
-                      "
-                    >
-                      {product.description}
-                    </p>
+                    <div className="pt-5">
+                      <p
+                        className="
+                          font-interface
+                          text-sm
+                          text-field-muted
+                        "
+                      >
+                        {product.category}
+                      </p>
 
-                    <p
-                      className="
-                        mt-4
-                        font-interface
-                        text-lg
-                      "
-                    >
-                      {currency.format(product.price)}
-                    </p>
-                  </div>
-                </Link>
-              </article>
-            ))}
+                      <h3
+                        className="
+                          mt-2
+                          font-interface
+                          text-xl
+                          font-medium
+                          leading-tight
+                          transition-colors
+                          group-hover:text-field-burgundy
+                        "
+                      >
+                        {product.name}
+                      </h3>
+
+                      <p
+                        className="
+                          mt-2
+                          text-sm
+                          leading-relaxed
+                          text-field-muted
+                        "
+                      >
+                        {product.description}
+                      </p>
+
+                      <p
+                        className="
+                          mt-4
+                          font-interface
+                          text-lg
+                        "
+                      >
+                        {currency.format(product.price)}
+                      </p>
+                    </div>
+                  </Link>
+                </article>
+              );
+            })}
           </div>
         </div>
 
