@@ -1,0 +1,357 @@
+@import "tailwindcss";
+@import "../styles/engineering.css";
+
+@theme {
+  /* Brand palette */
+
+  --color-field-green: #142820;
+  --color-field-green-deep: #0c1b14;
+  --color-field-green-light: #294638;
+
+  --color-field-burgundy: #501c29;
+  --color-field-burgundy-deep: #38121c;
+
+  --color-field-brass: #b49a70;
+  --color-field-brass-dark: #806b48;
+
+  --color-field-black: #171917;
+  --color-field-white: #ffffff;
+  --color-field-silver: #f2f3f2;
+
+  --color-field-muted: #686f69;
+  --color-field-border: #dcdedc;
+  --color-field-surface: #f6f7f6;
+
+  --color-field-leather: #501c29;
+
+  --color-field-success: #34734c;
+  --color-field-error: #a72d36;
+
+  /* Typography */
+
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-heading: "Bodoni Moda", Georgia, serif;
+
+  --font-interface: "Jost", sans-serif;
+
+  --font-body: "Manrope", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-code: "IBM Plex Mono", monospace;
+
+  /* Motion */
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-marquee: marquee 30s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Shared compatibility tokens */
+
+:root {
+  --color-background: #ffffff;
+
+  --color-text: #171917;
+  --color-text-secondary: #535b55;
+
+  --color-black: #171917;
+  --color-white: #ffffff;
+  --color-off-white: #f6f7f6;
+  --color-silver: #f2f3f2;
+
+  --color-surface: #142820;
+  --color-surface-raised: #294638;
+
+  --color-muted: #aab3ad;
+  --color-border: #dcdedc;
+  --color-border-light: #e8eae8;
+
+  --color-accent: #b49a70;
+  --color-accent-hover: #806b48;
+  --color-leather: #501c29;
+
+  /* Layout */
+
+  --container-max: 1680px;
+  --container-narrow: 1120px;
+
+  --page-gutter: clamp(20px, 5vw, 80px);
+
+  --section-spacing: clamp(72px, 9vw, 144px);
+
+  /*
+    Desktop sticky navigation:
+
+    Main wordmark row: 82px
+    Navigation row: 54px
+    Bottom border: 1px
+  */
+
+  --header-height: 137px;
+
+  /* Motion compatibility */
+
+  --ease-standard:
+    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --ease-out:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  --ease-in-out:
+    cubic-bezier(0.76, 0, 0.24, 1);
+
+  --duration-fast: 180ms;
+  --duration-normal: 350ms;
+  --duration-slow: 700ms;
+
+  /* Stacking order */
+
+  --z-base: 1;
+  --z-sticky: 30;
+  --z-header: 50;
+  --z-dropdown: 60;
+  --z-overlay: 80;
+  --z-modal: 100;
+}
+
+/* Base styles */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-height: 100%;
+
+    scroll-behavior: auto;
+
+    scroll-padding-top:
+      calc(var(--header-height) + 16px);
+
+    scrollbar-color: #a8afa9 #ffffff;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+
+    background: var(--color-background);
+    color: var(--color-text);
+
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  main {
+    min-width: 0;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-field-brass-dark);
+    outline-offset: 4px;
+  }
+
+  img,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: var(--color-field-green);
+    color: #ffffff;
+  }
+}
+
+/* Container compatibility utilities */
+
+@utility field-container {
+  width: 100%;
+
+  max-width: var(--container-max);
+
+  margin-inline: auto;
+
+  padding-inline: var(--page-gutter);
+}
+
+@utility field-container-narrow {
+  width: 100%;
+
+  max-width: var(--container-narrow);
+
+  margin-inline: auto;
+
+  padding-inline: var(--page-gutter);
+}
+
+/* Section spacing utilities */
+
+@utility section-spacing {
+  padding-block: var(--section-spacing);
+}
+
+@utility section-spacing-top {
+  padding-top: var(--section-spacing);
+}
+
+@utility section-spacing-bottom {
+  padding-bottom: var(--section-spacing);
+}
+
+/* Surface utilities */
+
+@utility surface-dark {
+  background: var(--color-field-green);
+  color: #ffffff;
+}
+
+@utility surface-black {
+  background: var(--color-field-black);
+  color: #ffffff;
+}
+
+@utility surface-graphite {
+  background: var(--color-field-green-deep);
+  color: #ffffff;
+}
+
+@utility surface-light {
+  background: var(--color-field-silver);
+  color: var(--color-field-black);
+}
+
+@utility surface-white {
+  background: #ffffff;
+  color: var(--color-field-black);
+}
+
+/* Typography utilities */
+
+@utility body-lg {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.8;
+}
+
+@utility body-md {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+@utility body-sm {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+@utility technical-text {
+  font-family: var(--font-mono);
+
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.025em;
+}
+
+/* Scrollbar utility */
+
+@utility hide-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Responsive header */
+
+@media (max-width: 1023px) {
+  :root {
+    --header-height: 73px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 767px) {
+  :root {
+    --page-gutter: 20px;
+    --section-spacing: 72px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+}
