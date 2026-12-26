@@ -1,4 +1,3 @@
-import { unsplash } from "@/data/unsplash";
 import type { Product } from "@/types/product";
 
 export const tennisProducts: Product[] = [
@@ -13,7 +12,7 @@ export const tennisProducts: Product[] = [
     description:
       "A graphite tennis racket with a refined oval head, traditional string pattern and textured handle grip.",
     images: [
-      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+      "/images/products/tennis/heritage-racket.webp",
     ],
     imageReady: true,
     material: "Graphite composite",
@@ -42,7 +41,7 @@ export const tennisProducts: Product[] = [
     description:
       "A set of traditional tennis balls with a felt-covered exterior and rubber core.",
     images: [
-      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+      "/images/products/tennis/tennis-balls.webp",
     ],
     imageReady: true,
     material: "Felt and rubber",
@@ -70,7 +69,7 @@ export const tennisProducts: Product[] = [
     description:
       "An elongated racket bag with dedicated equipment storage, adjustable shoulder straps and subtle contrast detailing.",
     images: [
-      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+      "/images/products/tennis/racket-bag.webp",
     ],
     imageReady: true,
     material: "Woven polyester",
@@ -97,7 +96,7 @@ export const tennisProducts: Product[] = [
     description:
       "Low-profile tennis shoes with a structured upper, cushioned interior and patterned rubber outsole.",
     images: [
-      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+      "/images/products/tennis/baseline-shoes.webp",
     ],
     imageReady: true,
     material: "Textile and rubber",

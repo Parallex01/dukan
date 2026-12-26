@@ -5,6 +5,7 @@ import { useState } from "react";
 import {
   Minus,
   Plus,
+  SlidersHorizontal,
 } from "lucide-react";
 
 import Link from "next/link";
@@ -31,6 +32,14 @@ import {
   getCategoryBySlug,
 } from "@/data/categories";
 
+import {
+  getEquipmentDefinition,
+} from "@/data/custom-studio/equipment";
+
+import type {
+  EquipmentSlug,
+} from "@/types/customization";
+
 import type {
   Product,
   ProductVariant,
@@ -48,6 +57,22 @@ const currency = new Intl.NumberFormat(
     maximumFractionDigits: 0,
   }
 );
+
+const customizableProducts: Partial<
+  Record<string, EquipmentSlug>
+> = {
+  "heritage-english-willow-bat":
+    "cricket-bat",
+
+  "heritage-cricket-helmet":
+    "cricket-helmet",
+
+  "heritage-tennis-racket":
+    "tennis-racket",
+
+  "heritage-expedition-backpack":
+    "backpack",
+};
 
 export default function ProductDetails({
   product,
@@ -74,12 +99,23 @@ export default function ProductDetails({
     product.category
   );
 
+  const customizationSlug =
+    customizableProducts[product.slug];
+
+  const customEquipment =
+    customizationSlug
+      ? getEquipmentDefinition(
+          customizationSlug
+        )
+      : undefined;
+
   return (
     <div className="min-w-0">
       <Link
         href={`/categories/${product.category}/`}
         className="
-          font-interface text-sm
+          font-interface
+          text-sm
           text-field-muted
           hover:text-field-green
           hover:underline
@@ -94,7 +130,8 @@ export default function ProductDetails({
 
       <h1
         className="
-          mt-5 font-display
+          mt-5
+          font-display
           text-[clamp(2.75rem,4.8vw,5rem)]
           leading-[1.06]
           tracking-[-0.035em]
@@ -113,7 +150,8 @@ export default function ProductDetails({
 
         <p
           className="
-            mt-2 text-xs
+            mt-2
+            text-xs
             text-field-muted
           "
         >
@@ -123,18 +161,25 @@ export default function ProductDetails({
 
       <p
         className="
-          mt-7 max-w-[550px]
-          text-sm leading-[1.9]
-          text-field-muted md:text-base
+          mt-7
+          max-w-[550px]
+          text-sm
+          leading-[1.9]
+          text-field-muted
+          md:text-base
         "
       >
         {product.description}
       </p>
 
+      {/* Standard product variants */}
+
       <div
         className="
-          mt-7 border-t
-          border-field-border pt-7
+          mt-7
+          border-t
+          border-field-border
+          pt-7
         "
       >
         <ProductVariants
@@ -144,11 +189,15 @@ export default function ProductDetails({
         />
       </div>
 
+      {/* Quantity */}
+
       <div className="mt-8">
         <p
           className="
-            mb-4 font-interface
-            text-base font-medium
+            mb-4
+            font-interface
+            text-base
+            font-medium
             text-field-green
           "
         >
@@ -157,16 +206,20 @@ export default function ProductDetails({
 
         <div
           className="
-            flex flex-wrap
-            items-center justify-between
+            flex
+            flex-wrap
+            items-center
+            justify-between
             gap-4
           "
         >
           <div
             className="
-              inline-flex h-12
+              inline-flex
+              h-12
               items-center
-              border border-field-border
+              border
+              border-field-border
             "
           >
             <button
@@ -179,8 +232,11 @@ export default function ProductDetails({
                 )
               }
               className="
-                flex h-full w-12
-                items-center justify-center
+                flex
+                h-full
+                w-12
+                items-center
+                justify-center
                 transition-colors
                 hover:bg-field-silver
                 disabled:opacity-30
@@ -192,9 +248,13 @@ export default function ProductDetails({
             <output
               aria-live="polite"
               className="
-                flex h-full w-12
-                items-center justify-center
-                font-interface text-base
+                flex
+                h-full
+                w-12
+                items-center
+                justify-center
+                font-interface
+                text-base
                 tabular-nums
               "
             >
@@ -211,8 +271,11 @@ export default function ProductDetails({
                 )
               }
               className="
-                flex h-full w-12
-                items-center justify-center
+                flex
+                h-full
+                w-12
+                items-center
+                justify-center
                 transition-colors
                 hover:bg-field-silver
                 disabled:opacity-30
@@ -225,7 +288,8 @@ export default function ProductDetails({
           <div className="text-right">
             <p
               className="
-                text-xs text-field-muted
+                text-xs
+                text-field-muted
               "
             >
               Subtotal
@@ -233,8 +297,10 @@ export default function ProductDetails({
 
             <p
               className="
-                mt-1 font-interface
-                text-xl text-field-green
+                mt-1
+                font-interface
+                text-xl
+                text-field-green
                 tabular-nums
               "
             >
@@ -246,16 +312,22 @@ export default function ProductDetails({
         </div>
       </div>
 
+      {/* Product availability */}
+
       <div className="mt-6">
         <ProductAvailability
           inStock={product.inStock}
         />
       </div>
 
+      {/* Shopping actions */}
+
       <div
         className="
-          mt-4 flex
-          items-start gap-3
+          mt-4
+          flex
+          items-start
+          gap-3
         "
       >
         <AddToCartButton
@@ -271,7 +343,8 @@ export default function ProductDetails({
 
       <p
         className="
-          mt-4 text-xs
+          mt-4
+          text-xs
           leading-relaxed
           text-field-muted
         "
@@ -279,6 +352,116 @@ export default function ProductDetails({
         Demonstration storefront.
         No payment or order is processed.
       </p>
+
+      {/* Custom Studio */}
+
+      {customEquipment && (
+        <section
+          className="
+            mt-8
+            border-y
+            border-field-border
+            py-7
+          "
+        >
+          <div
+            className="
+              flex
+              items-center
+              gap-3
+              text-field-green
+            "
+          >
+            <SlidersHorizontal
+              size={20}
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+
+            <span
+              className="
+                font-interface
+                text-sm
+                font-medium
+              "
+            >
+              GAMEON Custom Studio
+            </span>
+          </div>
+
+          <h2
+            className="
+              mt-4
+              font-display
+              text-[clamp(1.8rem,3vw,2.5rem)]
+              font-normal
+              leading-[1.15]
+              tracking-[-0.025em]
+              text-field-green
+            "
+          >
+            Make it your own.
+          </h2>
+
+          <p
+            className="
+              mt-3
+              max-w-[450px]
+              text-sm
+              leading-[1.85]
+              text-field-muted
+            "
+          >
+            Explore custom dimensions,
+            materials and finishes through
+            our interactive equipment studio.
+            Create and save a configuration
+            around your preferences.
+          </p>
+
+          <Link
+            href={`/custom-studio/${customEquipment.slug}/`}
+            className="
+              mt-6
+              flex
+              min-h-14
+              w-full
+              items-center
+              justify-center
+              border
+              border-field-green
+              px-5
+              py-4
+              text-center
+              font-interface
+              text-base
+              font-medium
+              text-field-green
+              transition-colors
+              duration-300
+              hover:bg-field-green
+              hover:text-white
+            "
+          >
+            Customize this equipment
+          </Link>
+
+          <p
+            className="
+              mt-3
+              text-xs
+              leading-relaxed
+              text-field-muted
+            "
+          >
+            Custom specifications are
+            illustrative and separate from
+            the standard catalogue purchase.
+          </p>
+        </section>
+      )}
+
+      {/* Product specifications */}
 
       <div className="mt-10">
         <ProductSpecifications

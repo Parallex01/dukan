@@ -256,7 +256,7 @@ export default function AboutHero() {
               </span>
 
               <span>
-                FIELDWORK
+                GAMEON
               </span>
             </div>
           </div>

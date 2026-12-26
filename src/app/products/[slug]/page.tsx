@@ -43,7 +43,7 @@ export async function generateMetadata({
     description: product.shortDescription,
 
     openGraph: {
-      title: `${product.name} | FIELDWORK`,
+      title: `${product.name} | GAMEON`,
 
       description: product.shortDescription,
 

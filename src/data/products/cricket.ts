@@ -1,4 +1,3 @@
-import { unsplash } from "@/data/unsplash";
 import type { Product } from "@/types/product";
 
 export const cricketProducts: Product[] = [
@@ -17,9 +16,7 @@ export const cricketProducts: Product[] = [
       "A traditionally shaped cricket bat with an English willow blade, contoured profile and textured handle grip.",
 
     images: [
-      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
-      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
-      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+      "/images/products/cricket/heritage-willow-bat.webp",
     ],
 
     imageReady: true,
@@ -60,8 +57,7 @@ export const cricketProducts: Product[] = [
       "A red leather cricket ball featuring a stitched seam and traditional layered internal construction.",
 
     images: [
-      "/images/cricket/anatomy/ball-complete.png",
-      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+      "/images/products/cricket/heritage-ball-detail.webp",
     ],
 
     imageReady: true,
@@ -101,8 +97,7 @@ export const cricketProducts: Product[] = [
       "A cricket helmet concept featuring a contoured outer shell, internal padding and a protective grille.",
 
     images: [
-      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
-      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+      "/images/products/cricket/heritage-helmet.webp",
     ],
 
     imageReady: true,
@@ -144,7 +139,7 @@ export const cricketProducts: Product[] = [
       "Traditional batting gloves with segmented fingers, a textured palm and an adjustable wrist closure.",
 
     images: [
-      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+      "/images/products/cricket/heritage-gloves.webp",
     ],
 
     imageReady: true,

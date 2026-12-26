@@ -130,7 +130,7 @@ export default function MobileMenu({
               tracking-[0.075em]
             "
           >
-            FIELDWORK
+            GAMEON
           </Link>
 
           <button

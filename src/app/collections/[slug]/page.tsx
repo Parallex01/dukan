@@ -48,7 +48,7 @@ export async function generateMetadata({
 
     openGraph: {
       title:
-        `${collection.name} | FIELDWORK`,
+        `${collection.name} | GAMEON`,
 
       description:
         collection.shortDescription,

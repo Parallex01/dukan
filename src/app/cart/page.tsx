@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Shopping Bag",
 
   description:
-    "Review your selected FIELDWORK sporting and outdoor equipment.",
+    "Review your selected GAMEON sporting and outdoor equipment.",
 
   robots: {
     index: false,

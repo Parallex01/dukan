@@ -1,3 +1,5 @@
+import { customEquipment } from "@/data/custom-studio/equipment";
+
 export interface NavigationLink {
   label: string;
   href: string;
@@ -187,8 +189,39 @@ export const navigation: NavigationItem[] = [
             href: "/engineering/",
           },
           {
-            label: "The FIELDWORK philosophy",
+            label: "The GAMEON philosophy",
             href: "/about/",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Custom Studio",
+    href: "/custom-studio/",
+    groups: [
+      {
+        title: "Customize your equipment",
+        links: customEquipment.map((equipment) => ({
+          label: equipment.name,
+          href: `/custom-studio/${equipment.slug}/`,
+          description: equipment.description,
+        })),
+      },
+      {
+        title: "The customization experience",
+        links: [
+          {
+            label: "Explore Custom Studio",
+            href: "/custom-studio/",
+          },
+          {
+            label: "Materials and construction",
+            href: "/engineering/",
+          },
+          {
+            label: "Equipment enquiries",
+            href: "/contact/",
           },
         ],
       },
@@ -227,7 +260,7 @@ export const footerNavigation = [
     ],
   },
   {
-    title: "FIELDWORK",
+    title: "GAMEON",
     links: [
       {
         label: "Our story",
@@ -236,6 +269,10 @@ export const footerNavigation = [
       {
         label: "Craftsmanship",
         href: "/engineering/",
+      },
+      {
+        label: "Custom Studio",
+        href: "/custom-studio/",
       },
       {
         label: "Cricket ball anatomy",

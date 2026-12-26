@@ -408,7 +408,7 @@ export default function ProductGallery({
               "relative isolate overflow-hidden select-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-field-brass",
               expanded
                 ? "h-[min(65dvh,760px)]"
-                : "aspect-[4/4.5] lg:aspect-[4/5]",
+                : "aspect-square",
               zoom > 1
                 ? dragging
                   ? "cursor-grabbing"
@@ -452,7 +452,7 @@ export default function ProductGallery({
                       : "(max-width: 1024px) 100vw, 55vw"
                   }
                   className="h-full w-full"
-                  imageClassName="p-8 md:p-12"
+                  imageClassName="p-0 object-center"
                   placeholderLabel={product.name}
                 />
               </div>
@@ -472,7 +472,7 @@ export default function ProductGallery({
                     text-field-muted
                   "
                 >
-                  FIELDWORK
+                  GAMEON
                 </span>
 
                 <span
@@ -702,7 +702,7 @@ export default function ProductGallery({
                     background="transparent"
                     sizes="100px"
                     className="h-full w-full"
-                    imageClassName="p-2"
+                    imageClassName="p-0 object-center"
                   />
                 </button>
               )
@@ -731,9 +731,9 @@ export default function ProductGallery({
         <div
           aria-hidden="true"
           className="
-            aspect-[4/4.5]
+            aspect-square
             bg-field-silver
-            lg:aspect-[4/5]
+            
           "
         />
       ) : (

@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "FIELDWORK",
+  name: "GAMEON",
 
   tagline: "Built for the pursuit.",
 

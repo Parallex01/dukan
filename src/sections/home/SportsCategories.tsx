@@ -1,93 +1,25 @@
+
 "use client";
 
-import {
-  useRef,
-  useState,
-} from "react";
-
+import { useState } from "react";
 import Link from "next/link";
 
-import {
-  RotateCcw,
-  Ruler,
-} from "lucide-react";
-
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-
 import Container from "@/components/ui/Container";
-import Button from "@/components/ui/Button";
+import CampaignImage from "@/components/shared/CampaignImage";
 
-import SportDrawing from
-  "@/components/sports/SportDrawing";
-
-import {
-  sportsGrounds,
-  type SportId,
-} from "@/data/sports-grounds";
-
+import { homeCategories } from "@/data/home";
 import { cn } from "@/lib/utils";
 
-gsap.registerPlugin(useGSAP);
-
 export default function SportsCategories() {
-  const [selected, setSelected] =
-    useState<SportId>("cricket");
-
-  const [showGuides, setShowGuides] =
-    useState(true);
-
-  const [replayKey, setReplayKey] =
-    useState(0);
-
-  const rootRef =
-    useRef<HTMLElement>(null);
-
-  const active =
-    sportsGrounds.find(
-      (sport) => sport.id === selected
-    ) ?? sportsGrounds[0];
-
-  useGSAP(
-    () => {
-      const reducedMotion =
-        window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
-        ).matches;
-
-      if (reducedMotion) return;
-
-      gsap.fromTo(
-        "[data-sport-copy]",
-        {
-          y: 14,
-          clipPath: "inset(0 0 100% 0)",
-        },
-        {
-          y: 0,
-          clipPath: "inset(0 0 0% 0)",
-          duration: 0.55,
-          stagger: 0.07,
-          ease: "power3.out",
-        }
-      );
-    },
-    {
-      scope: rootRef,
-      dependencies: [selected],
-      revertOnUpdate: true,
-    }
+  const [active, setActive] = useState(
+    homeCategories[0].id
   );
-
-  function selectSport(id: SportId) {
-    setSelected(id);
-  }
 
   return (
     <section
-      ref={rootRef}
       id="sports"
       className="
+        overflow-hidden
         bg-white
         py-16
         text-field-green
@@ -131,9 +63,9 @@ export default function SportsCategories() {
                 text-field-muted
               "
             >
-              Explore the grounds, courts and
-              environments that define your
-              sporting pursuits.
+              Discover equipment for the sports
+              you love and the pursuits that
+              take you further.
             </p>
           </div>
 
@@ -156,404 +88,267 @@ export default function SportsCategories() {
           </Link>
         </div>
 
-        {/* Interactive ground exhibition */}
+        {/* Retractable sports cards */}
 
         <div
           className="
-            overflow-hidden
-            text-white
-            transition-colors
-            duration-700
-            ease-luxury
+            flex
+            flex-col
+            gap-3
+            lg:h-[520px]
+            lg:flex-row
+            lg:gap-4
+            xl:h-[580px]
+            2xl:h-[640px]
           "
-          style={{
-            backgroundColor: active.background,
-          }}
         >
-          <div
-            className="
-              grid
-              min-w-0
-              lg:grid-cols-[260px_minmax(0,1fr)]
-              xl:grid-cols-[300px_minmax(0,1fr)]
-            "
-          >
-            {/* Sport selector */}
+          {homeCategories.map((category) => {
+            const isActive =
+              active === category.id;
 
-            <div
-              className="
-                border-b
-                border-white/15
-                lg:border-b-0
-                lg:border-r
-              "
-            >
-              <div
-                className="
-                  hidden
-                  border-b
-                  border-white/15
-                  px-7
-                  py-6
-                  lg:block
-                "
+            return (
+              <article
+                key={category.id}
+                onMouseEnter={() =>
+                  setActive(category.id)
+                }
+                onFocusCapture={() =>
+                  setActive(category.id)
+                }
+                className={cn(
+                  `
+                    group
+                    relative
+                    isolate
+                    min-w-0
+                    overflow-hidden
+                    text-white
+                    transition-[height,flex-grow]
+                    duration-700
+                    ease-[cubic-bezier(0.22,1,0.36,1)]
+                    motion-reduce:transition-none
+                    lg:h-full
+                    lg:basis-0
+                  `,
+                  isActive
+                    ? "h-[360px] sm:h-[420px] lg:grow-[3.2]"
+                    : "h-[112px] sm:h-[140px] lg:grow"
+                )}
+                style={{
+                  backgroundColor:
+                    category.background,
+                }}
               >
-                <p
+                {/* Full-bleed photograph */}
+
+                <CampaignImage
+                  src={category.image}
+                  alt={`${category.name} sporting environment`}
+                  background={category.background}
+                  fit="cover"
                   className="
-                    font-interface
-                    text-sm
-                    text-white/55
+                    absolute
+                    inset-0
+                    h-full
+                    w-full
+                  "
+                  imageClassName={cn(
+                    `
+                      object-center
+                      transition-transform
+                      duration-[1100ms]
+                      ease-[cubic-bezier(0.22,1,0.36,1)]
+                      motion-reduce:transition-none
+                    `,
+                    isActive
+                      ? "scale-100"
+                      : "scale-[1.08]"
+                  )}
+                  sizes="
+                    (max-width: 1023px) 100vw,
+                    55vw
+                  "
+                />
+
+                {/* Image contrast */}
+
+                <div
+                  aria-hidden="true"
+                  className={cn(
+                    `
+                      pointer-events-none
+                      absolute
+                      inset-0
+                      bg-black
+                      transition-opacity
+                      duration-700
+                    `,
+                    isActive
+                      ? "opacity-10"
+                      : "opacity-30"
+                  )}
+                />
+
+                <div
+                  aria-hidden="true"
+                  className="
+                    pointer-events-none
+                    absolute
+                    inset-0
+                    bg-linear-to-t
+                    from-black/85
+                    via-black/15
+                    to-transparent
+                  "
+                />
+
+                {/* Card selection surface */}
+
+                <button
+                  type="button"
+                  aria-label={`Expand ${category.name}`}
+                  aria-expanded={isActive}
+                  aria-controls={`sport-content-${category.id}`}
+                  onClick={() =>
+                    setActive(category.id)
+                  }
+                  className="
+                    absolute
+                    inset-0
+                    z-10
+                    cursor-pointer
+                    focus-visible:outline-2
+                    focus-visible:-outline-offset-4
+                    focus-visible:outline-white
+                  "
+                />
+
+                {/* Category information */}
+
+                <div
+                  className="
+                    pointer-events-none
+                    absolute
+                    inset-x-0
+                    bottom-0
+                    z-20
+                    p-5
+                    sm:p-7
+                    lg:p-5
+                    xl:p-8
                   "
                 >
-                  Sporting disciplines
-                </p>
-              </div>
-
-              <div
-                role="group"
-                aria-label="Select a sporting discipline"
-                className="
-                  flex
-                  overflow-x-auto
-                  lg:block
-                  lg:overflow-visible
-                "
-              >
-                {sportsGrounds.map((sport) => {
-                  const isActive =
-                    selected === sport.id;
-
-                  return (
-                    <button
-                      key={sport.id}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() =>
-                        selectSport(sport.id)
-                      }
-                      onMouseEnter={() =>
-                        selectSport(sport.id)
-                      }
-                      className={cn(
-                        `
-                          group
-                          relative
-                          flex
-                          shrink-0
-                          items-center
-                          justify-between
-                          gap-3
-                          whitespace-nowrap
-                          px-5
-                          py-5
-                          text-left
-                          font-interface
-                          text-[16px]
-                          transition-colors
-                          duration-300
-                          lg:w-full
-                          lg:border-b
-                          lg:border-white/10
-                          lg:px-7
-                          lg:py-6
-                          lg:text-[18px]
-                        `,
-                        isActive
-                          ? "bg-white/[0.08] text-field-brass"
-                          : "text-white/65 hover:text-white"
-                      )}
-                    >
-                      {sport.name}
-
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          `
-                            hidden
-                            h-px
-                            w-7
-                            origin-left
-                            bg-field-brass
-                            transition-transform
-                            duration-300
-                            lg:block
-                          `,
-                          isActive
-                            ? "scale-x-100"
-                            : "scale-x-0"
-                        )}
-                      />
-
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          `
-                            absolute
-                            inset-x-0
-                            bottom-0
-                            h-px
-                            bg-field-brass
-                            lg:hidden
-                          `,
-                          isActive
-                            ? "opacity-100"
-                            : "opacity-0"
-                        )}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Ground drawing stage */}
-
-            <div
-              className="
-                relative
-                isolate
-                min-w-0
-                overflow-hidden
-              "
-              style={{
-                height:
-                  "clamp(320px, 55vw, 560px)",
-              }}
-            >
-              {/* Top drawing toolbar */}
-
-              <div
-                className="
-                  absolute
-                  inset-x-0
-                  top-0
-                  z-10
-                  flex
-                  items-center
-                  justify-between
-                  gap-3
-                  px-4
-                  py-4
-                  sm:px-6
-                  sm:py-5
-                "
-              >
-                <div>
-                  <p
-                    className="
-                      font-interface
-                      text-sm
-                      text-white/55
-                    "
-                  >
-                    FIELDWORK Ground Studies
-                  </p>
-
-                  <p
-                    className="
-                      mt-1
-                      font-interface
-                      text-base
-                      text-white
-                      sm:text-lg
-                    "
-                  >
-                    {active.drawingName}
-                  </p>
-                </div>
-
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    title="Toggle technical guides"
-                    aria-label="Toggle technical guides"
-                    aria-pressed={showGuides}
-                    onClick={() =>
-                      setShowGuides(
-                        (current) => !current
-                      )
-                    }
+                  <h3
                     className={cn(
                       `
-                        flex
-                        size-10
-                        items-center
-                        justify-center
-                        border
-                        transition-colors
-                        sm:size-11
+                        font-display
+                        font-normal
+                        leading-none
+                        tracking-[-0.025em]
+                        text-white
+                        transition-[font-size]
+                        duration-500
+                        motion-reduce:transition-none
                       `,
-                      showGuides
-                        ? "border-field-brass text-field-brass"
-                        : "border-white/20 text-white/60 hover:text-white"
+                      isActive
+                        ? "text-[clamp(2.75rem,4.5vw,5rem)]"
+                        : "text-3xl lg:text-[clamp(1.25rem,2.1vw,2.5rem)]"
                     )}
                   >
-                    <Ruler
-                      size={19}
-                      strokeWidth={1.5}
-                    />
-                  </button>
+                    {category.name}
+                  </h3>
 
-                  <button
-                    type="button"
-                    title="Replay ground drawing"
-                    aria-label="Replay ground drawing"
-                    onClick={() =>
-                      setReplayKey(
-                        (current) => current + 1
-                      )
-                    }
-                    className="
-                      flex
-                      size-10
-                      items-center
-                      justify-center
-                      border
-                      border-white/20
-                      text-white
-                      transition-colors
-                      hover:border-field-brass
-                      hover:text-field-brass
-                      sm:size-11
-                    "
+                  {/* Expanded content */}
+
+                  <div
+                    id={`sport-content-${category.id}`}
+                    aria-hidden={!isActive}
+                    inert={!isActive}
+                    className={cn(
+                      `
+                        grid
+                        transition-[grid-template-rows,opacity]
+                        duration-500
+                        ease-out
+                        motion-reduce:transition-none
+                      `,
+                      isActive
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    )}
                   >
-                    <RotateCcw
-                      size={18}
-                      strokeWidth={1.5}
-                    />
-                  </button>
+                    <div className="min-h-0 overflow-hidden">
+                      <p
+                        className="
+                          mt-4
+                          max-w-[340px]
+                          text-[15px]
+                          leading-relaxed
+                          text-white/85
+                          sm:text-base
+                        "
+                      >
+                        {category.description}
+                      </p>
+
+                      <Link
+                        href={category.href}
+                        tabIndex={isActive ? 0 : -1}
+                        className={cn(
+                          `
+                            mt-6
+                            inline-flex
+                            min-h-12
+                            items-center
+                            justify-center
+                            whitespace-nowrap
+                            border
+                            border-white
+                            px-6
+                            py-3
+                            font-interface
+                            text-sm
+                            font-medium
+                            text-white
+                            transition-colors
+                            duration-300
+                            hover:bg-white
+                            hover:text-field-green
+                            sm:px-8
+                          `,
+                          isActive
+                            ? "pointer-events-auto"
+                            : "pointer-events-none"
+                        )}
+                      >
+                        Explore {category.name}
+                      </Link>
+                    </div>
+                  </div>
                 </div>
-              </div>
-
-              {/* SVG viewport */}
-
-              <div
-                className="
-                  absolute
-                  inset-0
-                  flex
-                  items-center
-                  justify-center
-                  px-2
-                  pb-3
-                  pt-20
-                  sm:px-6
-                  sm:pb-5
-                  lg:px-8
-                "
-              >
-                <SportDrawing
-                  sport={active}
-                  showGuides={showGuides}
-                  replayKey={replayKey}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Dynamic equipment information */}
-
-          <div
-            className="
-              grid
-              items-center
-              gap-8
-              border-t
-              border-white/15
-              px-6
-              py-9
-              sm:px-9
-              lg:grid-cols-[1.15fr_0.85fr]
-              lg:gap-14
-              xl:px-12
-              xl:py-11
-            "
-          >
-            <div>
-              <h3
-                data-sport-copy
-                className="
-                  font-display
-                  text-[clamp(2.25rem,3.5vw,4rem)]
-                  font-normal
-                  leading-[1.08]
-                  tracking-[-0.025em]
-                "
-              >
-                {active.title}
-              </h3>
-
-              <p
-                data-sport-copy
-                className="
-                  mt-4
-                  max-w-[510px]
-                  text-[15px]
-                  leading-[1.85]
-                  text-white/70
-                "
-              >
-                {active.description}
-              </p>
-
-              <div
-                data-sport-copy
-                className="mt-6"
-              >
-                <Button
-                  href={active.href}
-                  variant="secondary"
-                  size="md"
-                >
-                  Explore {active.name}
-                </Button>
-              </div>
-            </div>
-
-            <div>
-              <p
-                className="
-                  mb-4
-                  font-interface
-                  text-sm
-                  text-white/50
-                "
-              >
-                Explore equipment
-              </p>
-
-              <div
-                className="
-                  grid
-                  grid-cols-2
-                  gap-x-6
-                "
-              >
-                {active.equipment.map(
-                  (equipment) => (
-                    <Link
-                      key={equipment}
-                      href={active.href}
-                      data-sport-copy
-                      className="
-                        border-b
-                        border-white/20
-                        py-4
-                        font-interface
-                        text-[15px]
-                        text-white/85
-                        transition-colors
-                        hover:text-field-brass
-                      "
-                    >
-                      {equipment}
-                    </Link>
-                  )
-                )}
-              </div>
-            </div>
-          </div>
+              </article>
+            );
+          })}
         </div>
+
+        {/* Interaction instruction */}
+
+        <p
+          className="
+            mt-5
+            font-interface
+            text-sm
+            text-field-muted
+          "
+        >
+          <span className="hidden lg:inline">
+            Hover over a sport to explore.
+          </span>
+
+          <span className="lg:hidden">
+            Tap a sport to explore.
+          </span>
+        </p>
       </Container>
     </section>
   );

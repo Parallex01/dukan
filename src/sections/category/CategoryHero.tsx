@@ -287,7 +287,7 @@ export default function CategoryHero({
               >
                 {visualMode === "drawing"
                   ? "ILLUSTRATIVE PLAN VIEW"
-                  : "FIELDWORK / SPORTS"}
+                  : "GAMEON / SPORTS"}
               </span>
 
               {category.imageReady && (

@@ -51,7 +51,7 @@ export async function generateMetadata({
     description: experience.introduction,
 
     openGraph: {
-      title: `${category.name} Equipment | FIELDWORK`,
+      title: `${category.name} Equipment | GAMEON`,
 
       description: experience.introduction,
 

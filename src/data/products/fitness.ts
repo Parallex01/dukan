@@ -1,4 +1,3 @@
-import { unsplash } from "@/data/unsplash";
 import type { Product } from "@/types/product";
 
 export const fitnessProducts: Product[] = [
@@ -13,7 +12,7 @@ export const fitnessProducts: Product[] = [
     description:
       "A pair of hexagonal dumbbells with rubber-coated heads and textured metal handles.",
     images: [
-      unsplash("photo-1534438327276-14e5300c3a48", { width: 1200 }),
+      "/images/products/fitness/training-dumbbells.webp",
     ],
     imageReady: true,
     material: "Steel and rubber",
@@ -42,7 +41,7 @@ export const fitnessProducts: Product[] = [
     description:
       "A traditionally shaped kettlebell with an integrated handle and matte exterior finish.",
     images: [
-      unsplash("photo-1534438327276-14e5300c3a48", { width: 1200 }),
+      "/images/products/fitness/iron-kettlebell.webp",
     ],
     imageReady: true,
     material: "Cast iron",
@@ -71,7 +70,7 @@ export const fitnessProducts: Product[] = [
     description:
       "A collection of resistance bands in varying thicknesses for mobility and conditioning exercises.",
     images: [
-      unsplash("photo-1534438327276-14e5300c3a48", { width: 1200 }),
+      "/images/products/fitness/resistance-bands.webp",
     ],
     imageReady: true,
     material: "Natural rubber",
@@ -98,7 +97,7 @@ export const fitnessProducts: Product[] = [
     description:
       "A rollable exercise mat with a textured surface, cushioned construction and understated branding.",
     images: [
-      unsplash("photo-1534438327276-14e5300c3a48", { width: 1200 }),
+      "/images/products/fitness/training-mat.webp",
     ],
     imageReady: true,
     material: "Textured elastomer",

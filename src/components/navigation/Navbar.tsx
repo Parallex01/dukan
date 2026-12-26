@@ -237,7 +237,7 @@ export default function Navbar() {
 
             <Link
               href="/"
-              aria-label="FIELDWORK homepage"
+              aria-label="GAMEON homepage"
               onClick={closeMenu}
               className="
                 select-none
@@ -251,7 +251,7 @@ export default function Navbar() {
                 lg:tracking-[0.095em]
               "
             >
-              FIELDWORK
+              GAMEON
             </Link>
 
             {/* Wishlist and shopping bag */}

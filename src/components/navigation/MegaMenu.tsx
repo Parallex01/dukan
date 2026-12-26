@@ -187,7 +187,7 @@ export default function MegaMenu({
     editorialContent[item.label] ?? {
       title: `Explore ${item.label.toLowerCase()}.`,
       description:
-        "Discover the FIELDWORK collection.",
+        "Discover the GAMEON collection.",
       background: "#142820",
     };
 

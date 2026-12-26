@@ -9,13 +9,13 @@ export const metadata: Metadata = {
   title: "Our Story",
 
   description:
-    "Discover the philosophy behind FIELDWORK, our approach to sporting culture, materials, craftsmanship and outdoor exploration.",
+    "Discover the philosophy behind GAMEON, our approach to sporting culture, materials, craftsmanship and outdoor exploration.",
 
   openGraph: {
-    title: "Our Story | FIELDWORK",
+    title: "Our Story | GAMEON",
 
     description:
-      "For the love of the game. Discover the thinking behind FIELDWORK.",
+      "For the love of the game. Discover the thinking behind GAMEON.",
 
     ...(aboutContent.hero.image
       ? {

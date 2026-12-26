@@ -63,7 +63,7 @@ export default function HomeNewsletter() {
               variant="primary"
               size="lg"
             >
-              Explore FIELDWORK
+              Explore GAMEON
             </Button>
 
             <Button

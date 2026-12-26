@@ -1,4 +1,3 @@
-import { unsplash } from "@/data/unsplash";
 import type { Product } from "@/types/product";
 
 export const basketballProducts: Product[] = [
@@ -13,7 +12,7 @@ export const basketballProducts: Product[] = [
     description:
       "A classic basketball with a pebbled exterior, recessed channels and a traditional warm leather colour.",
     images: [
-      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+      "/images/products/basketball/court-basketball.webp",
     ],
     imageReady: true,
     material: "Composite leather",
@@ -41,7 +40,7 @@ export const basketballProducts: Product[] = [
     description:
       "High-top basketball footwear with layered textile panels, a cushioned midsole and patterned rubber outsole.",
     images: [
-      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+      "/images/products/basketball/court-shoes.webp",
     ],
     imageReady: true,
     material: "Textile and rubber",
@@ -71,7 +70,7 @@ export const basketballProducts: Product[] = [
     description:
       "A sleeveless basketball training jersey with a relaxed athletic silhouette and contrast edge detailing.",
     images: [
-      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+      "/images/products/basketball/court-jersey.webp",
     ],
     imageReady: true,
     material: "Polyester mesh",
@@ -101,7 +100,7 @@ export const basketballProducts: Product[] = [
     description:
       "A court-side equipment bag with a spacious main compartment, adjustable straps and separate accessory storage.",
     images: [
-      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+      "/images/products/basketball/court-bag.webp",
     ],
     imageReady: true,
     material: "Woven nylon",

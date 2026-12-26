@@ -546,7 +546,7 @@ export default function BatTechnicalDrawing({
               letterSpacing="1.6"
               fontFamily="Georgia, serif"
             >
-              FIELDWORK
+              GAMEON
             </text>
           </>
         ) : (

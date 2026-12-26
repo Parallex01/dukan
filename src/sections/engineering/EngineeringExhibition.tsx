@@ -533,7 +533,7 @@ function EquipmentDrawing({
             fill="#142820"
             transform="rotate(90 300 248)"
           >
-            FIELDWORK
+            GAMEON
           </text>
 
           {/* Technical dimensions */}
@@ -1278,7 +1278,7 @@ export default function EngineeringExhibition() {
                   text-field-brass
                 "
               >
-                FIELDWORK ENGINEERING
+                GAMEON ENGINEERING
               </p>
 
               <p

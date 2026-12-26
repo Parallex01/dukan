@@ -229,7 +229,7 @@ export default function CartSummary() {
                   text-field-green
                 "
               >
-                FIELDWORK demonstration
+                GAMEON demonstration
               </p>
 
               <p
@@ -400,7 +400,7 @@ export default function CartSummary() {
                 text-field-muted
               "
             >
-              FIELDWORK is a frontend
+              GAMEON is a frontend
               demonstration. Payments, delivery
               and order processing are not
               enabled. No order has been placed.

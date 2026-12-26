@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   useRef,
@@ -346,7 +346,7 @@ function CollectionDrawing({
         fontFamily="monospace"
         letterSpacing="2"
       >
-        FIELDWORK COLLECTION STUDY
+        GAMEON COLLECTION STUDY
       </text>
 
       <text

@@ -1,11 +1,16 @@
 import type { MetadataRoute } from "next";
 
 import { products } from "@/data/products";
+
 import { categories } from "@/data/categories";
+
+import {
+  customEquipment,
+} from "@/data/custom-studio/equipment";
 
 export const dynamic = "force-static";
 
-const BASE_URL = "https://fieldwork.example";
+const BASE_URL = "https://gameon.example";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -20,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/engineering/cricket-ball",
     "/engineering/cricket-bat",
     "/engineering/cricket-helmet",
+    "/custom-studio",
     "/about",
     "/contact",
     "/faq",
@@ -48,9 +54,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     }));
 
+  const customStudioPages: MetadataRoute.Sitemap =
+    customEquipment.map((equipment) => ({
+      url: `${BASE_URL}/custom-studio/${equipment.slug}/`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    }));
+
   return [
     ...staticPages,
     ...categoryPages,
     ...productPages,
+    ...customStudioPages,
   ];
 }

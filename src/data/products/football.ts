@@ -1,4 +1,3 @@
-import { unsplash } from "@/data/unsplash";
 import type { Product } from "@/types/product";
 
 export const footballProducts: Product[] = [
@@ -13,7 +12,7 @@ export const footballProducts: Product[] = [
     description:
       "A traditionally styled football with a textured exterior, geometric panel construction and a restrained heritage colour palette.",
     images: [
-      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+      "/images/products/football/heritage-football.webp",
     ],
     imageReady: true,
     material: "Synthetic leather",
@@ -41,7 +40,7 @@ export const footballProducts: Product[] = [
     description:
       "Football boots with a streamlined upper, traditional lace closure and a moulded stud configuration.",
     images: [
-      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+      "/images/products/football/heritage-boots.webp",
     ],
     imageReady: true,
     material: "Synthetic upper",
@@ -71,7 +70,7 @@ export const footballProducts: Product[] = [
     description:
       "Goalkeeper gloves with a latex palm, flexible finger construction and adjustable wrist closure.",
     images: [
-      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+      "/images/products/football/keeper-gloves.webp",
     ],
     imageReady: true,
     material: "Latex and textile",
@@ -100,7 +99,7 @@ export const footballProducts: Product[] = [
     description:
       "A compact shin guard concept with a shaped exterior shell and padded interior.",
     images: [
-      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+      "/images/products/football/shin-guards.webp",
     ],
     imageReady: true,
     material: "Polymer and foam",

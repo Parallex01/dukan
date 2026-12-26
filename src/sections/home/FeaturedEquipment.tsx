@@ -23,7 +23,6 @@ import CampaignImage from
   "@/components/shared/CampaignImage";
 
 import { featuredEquipment } from "@/data/home";
-import { isUnsplashImage } from "@/data/unsplash";
 import { cn } from "@/lib/utils";
 
 const currency = new Intl.NumberFormat(
@@ -153,7 +152,7 @@ export default function FeaturedEquipment() {
               "
             >
               Explore a selection from across
-              the FIELDWORK catalogue.
+              the GAMEON catalogue.
             </p>
           </div>
 
@@ -210,8 +209,7 @@ export default function FeaturedEquipment() {
             "
           >
             {featuredEquipment.map((product) => {
-              const isRemoteImage =
-                isUnsplashImage(product.image);
+              
 
               return (
                 <article
@@ -238,15 +236,11 @@ export default function FeaturedEquipment() {
                       background="#F1F3F0"
                       className="
                         relative
-                        aspect-[4/5]
+                        aspect-square
                         w-full
                         overflow-hidden
                       "
-                      fit={
-                        isRemoteImage
-                          ? "cover"
-                          : "contain"
-                      }
+                      fit="contain"
                       imageClassName={cn(
                         `
                           h-full
@@ -255,11 +249,8 @@ export default function FeaturedEquipment() {
                           transition-transform
                           duration-700
                           ease-luxury
-                          group-hover:scale-[1.07]
-                        `,
-                        isRemoteImage
-                          ? "p-0"
-                          : "p-7"
+                          
+                        `, "p-0"
                       )}
                       sizes="
                         (max-width: 639px) 72vw,

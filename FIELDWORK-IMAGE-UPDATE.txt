@@ -1,0 +1,4121 @@
+﻿FIELDWORK IMAGE UPDATE SOURCE
+
+========== EXISTING IMAGE FILES ==========
+Folder PATH listing for volume New Volume
+Volume serial number is 462C-3CD5
+D:\DUKAN\FRONTEND\PUBLIC\IMAGES
+|   heritage-football.webp
+|   
++---about
++---activities
++---branding
++---categories
++---collections
++---contact
++---cricket
+|   +---anatomy
+|   |       ball-complete.png
+|   |       cork-core.png
+|   |       Curved Red Cricket Ball Shell with Stitched Seam-2.png
+|   |       leather-left.png
+|   |       leather-right.png
+|   |       Macro Red Cricket Ball Seam Stitching-4.png
+|   |       Photorealistic Cork Sphere Isolated-6.png
+|   |       Red Cricket Ball Half-Shell with Braided Seam-3.png
+|   |       Red Leather Cricket Ball Macro-1.png
+|   |       seam.png
+|   |       Textured Natural Twine Ball-5.png
+|   |       yarn-layer.png
+|   |       
+|   +---bat
+|   \---helmet
++---editorial
++---football
++---hero
+|       heritage-hero.png
+|       
++---home
++---outdoor
+\---products
+    +---badminton
+    |       feather-bag.webp
+    |       feather-racket.webp
+    |       indoor-shoes.webp
+    |       shuttlecocks.webp
+    |       
+    +---basketball
+    |       court-bag.webp
+    |       court-basketball.webp
+    |       court-jersey.webp
+    |       court-shoes.webp
+    |       
+    +---cricket
+    |       heritage-ball-detail.webp
+    |       heritage-gloves.webp
+    |       heritage-helmet.webp
+    |       heritage-willow-bat.webp
+    |       
+    +---fitness
+    |       iron-kettlebell.webp
+    |       resistance-bands.webp
+    |       training-dumbbells.webp
+    |       training-mat.webp
+    |       
+    +---football
+    |       heritage-boots.webp
+    |       heritage-football.webp
+    |       keeper-gloves.webp
+    |       shin-guards.webp
+    |       
+    +---outdoor
+    |       expedition-backpack.webp
+    |       expedition-tent.webp
+    |       terrain-boots.webp
+    |       trekking-poles.webp
+    |       
+    \---tennis
+            baseline-shoes.webp
+            heritage-racket.webp
+            racket-bag.webp
+            tennis-balls.webp
+            
+
+========== IMAGE PATHS AND FILE SIZES ==========
+public\images\heritage-football.webp | 70361 bytes
+public\images\cricket\anatomy\ball-complete.png | 1754162 bytes
+public\images\cricket\anatomy\cork-core.png | 1984075 bytes
+public\images\cricket\anatomy\Curved Red Cricket Ball Shell with Stitched Seam-2.png | 1210005 bytes
+public\images\cricket\anatomy\leather-left.png | 771144 bytes
+public\images\cricket\anatomy\leather-right.png | 974242 bytes
+public\images\cricket\anatomy\Macro Red Cricket Ball Seam Stitching-4.png | 2557249 bytes
+public\images\cricket\anatomy\Photorealistic Cork Sphere Isolated-6.png | 2262475 bytes
+public\images\cricket\anatomy\Red Cricket Ball Half-Shell with Braided Seam-3.png | 2486806 bytes
+public\images\cricket\anatomy\Red Leather Cricket Ball Macro-1.png | 2553516 bytes
+public\images\cricket\anatomy\seam.png | 611151 bytes
+public\images\cricket\anatomy\Textured Natural Twine Ball-5.png | 2473322 bytes
+public\images\cricket\anatomy\yarn-layer.png | 2041614 bytes
+public\images\hero\heritage-hero.png | 2009824 bytes
+public\images\products\badminton\feather-bag.webp | 72498 bytes
+public\images\products\badminton\feather-racket.webp | 45270 bytes
+public\images\products\badminton\indoor-shoes.webp | 54753 bytes
+public\images\products\badminton\shuttlecocks.webp | 73755 bytes
+public\images\products\basketball\court-bag.webp | 101278 bytes
+public\images\products\basketball\court-basketball.webp | 165288 bytes
+public\images\products\basketball\court-jersey.webp | 30544 bytes
+public\images\products\basketball\court-shoes.webp | 59427 bytes
+public\images\products\cricket\heritage-ball-detail.webp | 65349 bytes
+public\images\products\cricket\heritage-gloves.webp | 101510 bytes
+public\images\products\cricket\heritage-helmet.webp | 58752 bytes
+public\images\products\cricket\heritage-willow-bat.webp | 22164 bytes
+public\images\products\fitness\iron-kettlebell.webp | 138059 bytes
+public\images\products\fitness\resistance-bands.webp | 59250 bytes
+public\images\products\fitness\training-dumbbells.webp | 79984 bytes
+public\images\products\fitness\training-mat.webp | 30725 bytes
+public\images\products\football\heritage-boots.webp | 57212 bytes
+public\images\products\football\heritage-football.webp | 77990 bytes
+public\images\products\football\keeper-gloves.webp | 298654 bytes
+public\images\products\football\shin-guards.webp | 39665 bytes
+public\images\products\outdoor\expedition-backpack.webp | 28365 bytes
+public\images\products\outdoor\expedition-tent.webp | 100843 bytes
+public\images\products\outdoor\terrain-boots.webp | 127746 bytes
+public\images\products\outdoor\trekking-poles.webp | 75232 bytes
+public\images\products\tennis\baseline-shoes.webp | 56991 bytes
+public\images\products\tennis\heritage-racket.webp | 63231 bytes
+public\images\products\tennis\racket-bag.webp | 46414 bytes
+public\images\products\tennis\tennis-balls.webp | 58160 bytes
+
+========================================
+FILE: src/data/images.ts
+========================================
+import { unsplash } from "./unsplash";
+
+export const images = {
+  hero: {
+    home: "/images/hero/heritage-hero.png",
+  },
+
+  categories: {
+    cricket: unsplash("photo-1531415074968-036ba1b575da", { width: 1400 }),
+
+    football: unsplash(
+      "photo-1517466787929-bc90951d0974",
+      { width: 1200, height: 900 }
+    ),
+
+    basketball: unsplash(
+      "photo-1546519638-68e109498ffc",
+      { width: 1400 }
+    ),
+
+    tennis: unsplash(
+      "photo-1595435934249-5df7ed86e1c0",
+      { width: 1400 }
+    ),
+
+    badminton: unsplash("photo-1626224583764-f87db24ac4ea", { width: 1400 }),
+
+    fitness: unsplash(
+      "photo-1534438327276-14e5300c3a48",
+      { width: 1400 }
+    ),
+
+    outdoor: unsplash(
+      "photo-1551632811-561732d1e306",
+      { width: 1600 }
+    ),
+  },
+
+  outdoor: {
+    hiking: unsplash(
+      "photo-1551632811-561732d1e306",
+      { width: 1800 }
+    ),
+
+    camping: unsplash(
+      "photo-1478131143081-80f7f84ca84d",
+      { width: 1400 }
+    ),
+
+    mountains: unsplash(
+      "photo-1464822759023-fed622ff2c3b",
+      { width: 1800 }
+    ),
+
+    forest: unsplash(
+      "photo-1441974231531-c6227db76b6e",
+      { width: 1600 }
+    ),
+  },
+
+  activities: {
+    match: unsplash(
+      "photo-1574629810360-7efbbe195018",
+      { width: 1400 }
+    ),
+
+    training: unsplash(
+      "photo-1517836357463-d25dfeac3438",
+      { width: 1400 }
+    ),
+
+    outdoor: unsplash(
+      "photo-1551632811-561732d1e306",
+      { width: 1400 }
+    ),
+  },
+
+  collections: {
+    heritage: unsplash("photo-1531415074968-036ba1b575da", { width: 1600 }),
+
+    performance: unsplash(
+      "photo-1517836357463-d25dfeac3438",
+      { width: 1600 }
+    ),
+
+    expedition: unsplash(
+      "photo-1464822759023-fed622ff2c3b",
+      { width: 1600 }
+    ),
+  },
+
+  about: {
+    training: unsplash(
+      "photo-1534438327276-14e5300c3a48",
+      { width: 1600 }
+    ),
+
+    outdoor: unsplash(
+      "photo-1441974231531-c6227db76b6e",
+      { width: 1600 }
+    ),
+  },
+
+  engineering: {
+    cricketBall: {
+      complete:
+        "/images/cricket/anatomy/ball-complete.png",
+
+      leatherLeft:
+        "/images/cricket/anatomy/leather-left.png",
+
+      leatherRight:
+        "/images/cricket/anatomy/leather-right.png",
+
+      seam:
+        "/images/cricket/anatomy/seam.png",
+
+      yarn:
+        "/images/cricket/anatomy/yarn-layer.png",
+
+      core:
+        "/images/cricket/anatomy/cork-core.png",
+    },
+  },
+} as const;
+
+
+========================================
+FILE: src/data/unsplash.ts
+========================================
+interface UnsplashOptions {
+  width?: number;
+  height?: number;
+  quality?: number;
+}
+
+export function unsplash(
+  photoId: string,
+  {
+    width = 1200,
+    height,
+    quality = 85,
+  }: UnsplashOptions = {}
+): string {
+  const params = new URLSearchParams({
+    auto: "format",
+    fit: "crop",
+    w: String(width),
+    q: String(quality),
+  });
+
+  if (height) {
+    params.set("h", String(height));
+  }
+
+  return `https://images.unsplash.com/${photoId}?${params.toString()}`;
+}
+
+export function isUnsplashImage(src: string) {
+  return src.startsWith(
+    "https://images.unsplash.com/"
+  );
+}
+
+export function resizeUnsplashImage(
+  src: string,
+  width: number
+): string {
+  if (!isUnsplashImage(src)) {
+    return src;
+  }
+
+  const url = new URL(src);
+
+  const height = Number(url.searchParams.get("h"));
+  const originalWidth = Number(url.searchParams.get("w"));
+  url.searchParams.set("w", String(width));
+  if (height && originalWidth) {
+    url.searchParams.set(
+      "h",
+      String(Math.round(width * height / originalWidth))
+    );
+  }
+
+  return url.toString();
+}
+
+export function getUnsplashSrcSet(
+  src: string
+): string | undefined {
+  if (!isUnsplashImage(src)) {
+    return undefined;
+  }
+
+  const widths = [
+    320,
+    480,
+    640,
+    800,
+    1024,
+    1280,
+    1600,
+    1920,
+  ];
+
+  return widths
+    .map(
+      (width) =>
+        `${resizeUnsplashImage(src, width)} ${width}w`
+    )
+    .join(", ");
+}
+
+
+========================================
+FILE: src/data/home.ts
+========================================
+import { unsplash } from "@/data/unsplash";
+import { images } from "./images";
+
+export const homeImages = {
+  hero: images.hero.home,
+
+  outdoor: images.outdoor.hiking,
+
+  craftsmanship:
+    images.engineering.cricketBall.complete,
+
+  categories: {
+    cricket: images.categories.cricket,
+    football: images.categories.football,
+    tennis: images.categories.tennis,
+    basketball: images.categories.basketball,
+    badminton: images.categories.badminton,
+    fitness: images.categories.fitness,
+    outdoor: images.categories.outdoor,
+  },
+
+  activities: {
+    match: images.activities.match,
+    training: images.activities.training,
+    outdoor: images.activities.outdoor,
+  },
+
+  collections: {
+    heritage: images.collections.heritage,
+    performance: images.collections.performance,
+    expedition: images.collections.expedition,
+  },
+};
+
+export const homeCategories = [
+  {
+    id: "cricket",
+    name: "Cricket",
+    description: "For every innings.",
+    image: homeImages.categories.cricket,
+    href: "/categories/cricket/",
+    background: "#243B2E",
+  },
+
+  {
+    id: "football",
+    name: "Football",
+    description: "For the beautiful game.",
+    image: homeImages.categories.football,
+    href: "/categories/football/",
+    background: "#424A3D",
+  },
+
+  {
+    id: "tennis",
+    name: "Tennis",
+    description: "Find your rhythm.",
+    image: homeImages.categories.tennis,
+    href: "/categories/tennis/",
+    background: "#78604C",
+  },
+
+  {
+    id: "outdoor",
+    name: "Outdoor",
+    description: "Go beyond the familiar.",
+    image: homeImages.categories.outdoor,
+    href: "/categories/outdoor-adventure/",
+    background: "#35443B",
+  },
+];
+
+export const featuredEquipment = [
+  {
+    id: "heritage-willow-bat",
+    name: "Heritage Willow Bat",
+    category: "Cricket",
+    description: "English willow cricket bat",
+    price: 8499,
+    image:
+      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+    href:
+      "/shop/?category=cricket&search=bat",
+  },
+
+  {
+    id: "court-performance-racket",
+    name: "Court Performance Racket",
+    category: "Tennis",
+    description: "Graphite tennis racket",
+    price: 6499,
+    image:
+      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+    href:
+      "/shop/?category=tennis&search=racket",
+  },
+
+  {
+    id: "match-football",
+    name: "Match Football",
+    category: "Football",
+    description: "Panelled match football",
+    price: 2499,
+    image:
+      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+    href:
+      "/shop/?category=football&search=football",
+  },
+
+  {
+    id: "expedition-backpack",
+    name: "Expedition Backpack",
+    category: "Outdoor",
+    description: "Outdoor equipment backpack",
+    price: 4999,
+    image:
+      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+    href:
+      "/shop/?category=outdoor-adventure&search=backpack",
+  },
+
+  {
+    id: "precision-badminton-racket",
+    name: "Precision Badminton Racket",
+    category: "Badminton",
+    description: "Lightweight badminton racket",
+    price: 3299,
+    image:
+      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+    href:
+      "/shop/?category=badminton&search=racket",
+  },
+
+  {
+    id: "training-basketball",
+    name: "Training Basketball",
+    category: "Basketball",
+    description: "Textured training basketball",
+    price: 1899,
+    image:
+      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+    href:
+      "/shop/?category=basketball&search=basketball",
+  },
+];
+
+export const homeActivities = [
+  {
+    id: "match",
+    title: "The match day",
+    description:
+      "Prepare for competition with equipment suited to your sporting discipline.",
+
+    image: homeImages.activities.match,
+
+    background: "#253B2C",
+    href: "/categories/",
+    linkLabel: "Explore match equipment",
+
+    disciplines: [
+      "Cricket",
+      "Football",
+      "Tennis",
+      "Basketball",
+    ],
+  },
+
+  {
+    id: "training",
+    title: "The training ground",
+    description:
+      "Build consistency into your routine with equipment for practice, conditioning and everyday training.",
+
+    image: homeImages.activities.training,
+
+    background: "#41443F",
+    href: "/categories/fitness/",
+    linkLabel: "Explore training equipment",
+
+    disciplines: [
+      "Fitness",
+      "Conditioning",
+      "Practice",
+      "Mobility",
+    ],
+  },
+
+  {
+    id: "outdoor",
+    title: "The weekend outdoors",
+    description:
+      "Leave the familiar behind and discover equipment for trails, campsites and outdoor adventures.",
+
+    image: homeImages.activities.outdoor,
+
+    background: "#344A3A",
+    href: "/categories/outdoor-adventure/",
+    linkLabel: "Explore outdoor equipment",
+
+    disciplines: [
+      "Hiking",
+      "Camping",
+      "Exploration",
+      "Travel",
+    ],
+  },
+];
+
+export const homeCollections = [
+  {
+    id: "heritage",
+    name: "The Heritage Collection",
+    description:
+      "Traditional sporting disciplines and enduring equipment design.",
+
+    image: homeImages.collections.heritage,
+
+    background: "#501C29",
+    href: "/collections/heritage/",
+  },
+
+  {
+    id: "performance",
+    name: "The Performance Collection",
+    description:
+      "Equipment for practice, competition and progression.",
+
+    image: homeImages.collections.performance,
+
+    background: "#292E2A",
+    href: "/collections/performance/",
+  },
+
+  {
+    id: "expedition",
+    name: "The Expedition Collection",
+    description:
+      "For journeys beyond the playing field.",
+
+    image: homeImages.collections.expedition,
+
+    background: "#142820",
+    href: "/collections/expedition/",
+  },
+];
+
+========================================
+FILE: src/data/categories.ts
+========================================
+import { images } from "./images";
+
+export const categories = [
+  {
+    slug: "cricket",
+    name: "Cricket",
+    description:
+      "From the practice nets to the crease.",
+    image: images.categories.cricket,
+    color: "#142820",
+    imageReady: Boolean(
+      images.categories.cricket
+    ),
+  },
+
+  {
+    slug: "football",
+    name: "Football",
+    description:
+      "Equipment for every minute on the pitch.",
+    image: images.categories.football,
+    color: "#294638",
+    imageReady: Boolean(
+      images.categories.football
+    ),
+  },
+
+  {
+    slug: "tennis",
+    name: "Tennis",
+    description:
+      "Precision from baseline to net.",
+    image: images.categories.tennis,
+    color: "#501C29",
+    imageReady: Boolean(
+      images.categories.tennis
+    ),
+  },
+
+  {
+    slug: "basketball",
+    name: "Basketball",
+    description:
+      "Equipment for every possession.",
+    image: images.categories.basketball,
+    color: "#49352A",
+    imageReady: Boolean(
+      images.categories.basketball
+    ),
+  },
+
+  {
+    slug: "badminton",
+    name: "Badminton",
+    description:
+      "Speed, movement and control.",
+    image: images.categories.badminton,
+    color: "#283D43",
+    imageReady: Boolean(
+      images.categories.badminton
+    ),
+  },
+
+  {
+    slug: "fitness",
+    name: "Fitness",
+    description:
+      "Equipment for your everyday training.",
+    image: images.categories.fitness,
+    color: "#252725",
+    imageReady: Boolean(
+      images.categories.fitness
+    ),
+  },
+
+  {
+    slug: "outdoor-adventure",
+    name: "Outdoor Adventure",
+    description:
+      "For the journeys beyond the familiar.",
+    image: images.categories.outdoor,
+    color: "#354637",
+    imageReady: Boolean(
+      images.categories.outdoor
+    ),
+  },
+] as const;
+
+export type Category =
+  (typeof categories)[number];
+
+export function getCategoryBySlug(
+  slug: string
+) {
+  return categories.find(
+    (category) => category.slug === slug
+  );
+}
+
+========================================
+FILE: src/data/category-experiences.ts
+========================================
+import type { Category } from "@/data/categories";
+
+import {
+  sportsGrounds,
+  type SportId,
+} from "@/data/sports-grounds";
+
+interface CategoryExperience {
+  sportId: SportId;
+  headline: string;
+  introduction: string;
+  editorialTitle: string;
+  editorialDescription: string;
+  background: string;
+  accent: string;
+  activities: string[];
+}
+
+export const categoryExperiences: Record<
+  Category["slug"],
+  CategoryExperience
+> = {
+  cricket: {
+    sportId: "cricket",
+
+    headline: "For the love of cricket.",
+
+    introduction:
+      "From early morning practice to the final delivery, explore equipment shaped around the traditions and demands of the game.",
+
+    editorialTitle:
+      "The craftsmanship behind every innings.",
+
+    editorialDescription:
+      "Discover how willow grain, leather construction and protective equipment come together. Explore the geometry and materials behind the game through our interactive craftsmanship studios.",
+
+    background: "#142820",
+    accent: "#D9C7A4",
+
+    activities: [
+      "Batting",
+      "Bowling",
+      "Fielding",
+      "Match preparation",
+    ],
+  },
+
+  football: {
+    sportId: "football",
+
+    headline: "Made for the beautiful game.",
+
+    introduction:
+      "From the training ground to the matchday pitch, discover football equipment for movement, control and competition.",
+
+    editorialTitle:
+      "The game begins long before kick-off.",
+
+    editorialDescription:
+      "Explore the equipment that accompanies every training session, every pass and every moment on the pitch. Discover footwear, footballs and goalkeeping essentials.",
+
+    background: "#172E21",
+    accent: "#D9E4D9",
+
+    activities: [
+      "Match play",
+      "Footwork",
+      "Goalkeeping",
+      "Team training",
+    ],
+  },
+
+  basketball: {
+    sportId: "basketball",
+
+    headline: "Make the court your own.",
+
+    introduction:
+      "Equipment for the hours spent developing your shot, finding your rhythm and moving with confidence across the court.",
+
+    editorialTitle:
+      "Every possession begins with preparation.",
+
+    editorialDescription:
+      "Discover court footwear, basketballs, training apparel and equipment storage for the routines that shape your game.",
+
+    background: "#35291F",
+    accent: "#E8C9A1",
+
+    activities: [
+      "Shooting",
+      "Ball handling",
+      "Court training",
+      "Match play",
+    ],
+  },
+
+  tennis: {
+    sportId: "tennis",
+
+    headline: "Find your rhythm on court.",
+
+    introduction:
+      "From the opening serve to the final rally, explore rackets, footwear and court essentials for every part of your game.",
+
+    editorialTitle:
+      "Precision is built through practice.",
+
+    editorialDescription:
+      "Discover the materials, proportions and equipment choices that accompany your time on court, from racket construction to everyday training essentials.",
+
+    background: "#38121C",
+    accent: "#DCC6AD",
+
+    activities: [
+      "Serving",
+      "Baseline play",
+      "Net play",
+      "Court practice",
+    ],
+  },
+
+  badminton: {
+    sportId: "badminton",
+
+    headline: "Precision in every movement.",
+
+    introduction:
+      "Discover equipment for fast exchanges, controlled movement and the concentration that defines every rally.",
+
+    editorialTitle:
+      "Movement, timing and control.",
+
+    editorialDescription:
+      "Explore lightweight racket designs, feather shuttlecocks, indoor footwear and equipment bags for your next session on court.",
+
+    background: "#1C3038",
+    accent: "#CADDE0",
+
+    activities: [
+      "Singles",
+      "Doubles",
+      "Footwork",
+      "Racket practice",
+    ],
+  },
+
+  fitness: {
+    sportId: "fitness",
+
+    headline: "Build strength through practice.",
+
+    introduction:
+      "Discover training equipment for developing strength, improving mobility and creating a consistent exercise routine.",
+
+    editorialTitle:
+      "Progress begins with showing up.",
+
+    editorialDescription:
+      "Build your training environment with thoughtfully selected weights, resistance equipment and everyday conditioning essentials.",
+
+    background: "#242824",
+    accent: "#D0D3CA",
+
+    activities: [
+      "Strength training",
+      "Conditioning",
+      "Mobility",
+      "Recovery",
+    ],
+  },
+
+  "outdoor-adventure": {
+    sportId: "outdoor",
+
+    headline: "Beyond the familiar.",
+
+    introduction:
+      "Explore equipment for changing landscapes, open trails and the journeys that take you beyond your everyday surroundings.",
+
+    editorialTitle:
+      "The journey is worth preparing for.",
+
+    editorialDescription:
+      "Discover outdoor equipment for carrying, walking, camping and exploring. From structured backpacks to trekking accessories, prepare for your next adventure.",
+
+    background: "#29382B",
+    accent: "#D6C39E",
+
+    activities: [
+      "Hiking",
+      "Trekking",
+      "Camping",
+      "Exploration",
+    ],
+  },
+};
+
+export function getCategoryExperience(
+  slug: Category["slug"]
+) {
+  return categoryExperiences[slug];
+}
+
+export function getCategoryGround(
+  slug: Category["slug"]
+) {
+  const experience = getCategoryExperience(slug);
+
+  return sportsGrounds.find(
+    (sport) => sport.id === experience.sportId
+  );
+}
+
+========================================
+FILE: src/data/collections.ts
+========================================
+import { images } from "./images";
+
+import { products } from "./products";
+
+import type { Collection } from "@/types/collection";
+import type { Product } from "@/types/product";
+
+export const collections: Collection[] = [
+  {
+    id: "FW-COL-HERITAGE",
+
+    slug: "heritage",
+
+    name: "The Heritage Collection",
+
+    headline:
+      "Tradition, carried forward.",
+
+    shortDescription:
+      "Equipment shaped by the enduring traditions of sport.",
+
+    description:
+      "A collection inspired by the materials, rituals and craftsmanship that have defined generations of sporting equipment. From English willow to stitched leather, explore the enduring relationship between the athlete and the equipment.",
+
+    philosophy:
+      "Good equipment begins with an understanding of the game. Its materials, proportions and construction should serve the athlete, respecting the traditions that have shaped the sport.",
+
+    image: images.collections.heritage,
+
+    imageReady: Boolean(
+      images.collections.heritage
+    ),
+
+    imageAlt:
+      "Traditional cricket equipment and sporting craftsmanship",
+
+    background: "#501C29",
+
+    accent: "#D9C7A4",
+
+    categories: [
+      "cricket",
+    ],
+
+    principles: [
+      {
+        title: "Material understanding",
+
+        description:
+          "Explore the characteristics of willow, leather and traditional sporting materials.",
+      },
+
+      {
+        title: "Purposeful construction",
+
+        description:
+          "Discover how equipment geometry and construction relate to the demands of the game.",
+      },
+
+      {
+        title: "Sporting tradition",
+
+        description:
+          "Equipment inspired by the familiar rituals and disciplines of cricket.",
+      },
+    ],
+  },
+
+  {
+    id: "FW-COL-PERFORMANCE",
+
+    slug: "performance",
+
+    name: "The Performance Collection",
+
+    headline:
+      "Progress through practice.",
+
+    shortDescription:
+      "Equipment for training, competition and everyday progression.",
+
+    description:
+      "From the court to the training ground, the Performance Collection brings together equipment for movement, conditioning and competition. Discover sporting essentials suited to different disciplines and stages of practice.",
+
+    philosophy:
+      "Progress is built through repetition, preparation and an understanding of your discipline. Equipment should support that process without becoming a distraction from it.",
+
+    image: images.collections.performance,
+
+    imageReady: Boolean(
+      images.collections.performance
+    ),
+
+    imageAlt:
+      "Strength training equipment in a professional training environment",
+
+    background: "#171917",
+
+    accent: "#C9D2C9",
+
+    categories: [
+      "football",
+      "basketball",
+      "tennis",
+      "badminton",
+      "fitness",
+    ],
+
+    principles: [
+      {
+        title: "Movement and control",
+
+        description:
+          "Equipment selected around the movements and techniques of different sporting disciplines.",
+      },
+
+      {
+        title: "Consistent preparation",
+
+        description:
+          "Explore training essentials for building a regular and considered practice routine.",
+      },
+
+      {
+        title: "Versatile equipment",
+
+        description:
+          "Discover equipment for the court, the pitch and the training environment.",
+      },
+    ],
+  },
+
+  {
+    id: "FW-COL-EXPEDITION",
+
+    slug: "expedition",
+
+    name: "The Expedition Collection",
+
+    headline:
+      "Beyond the familiar.",
+
+    shortDescription:
+      "Equipment for journeys beyond the playing field.",
+
+    description:
+      "Created around the experience of being outdoors, the Expedition Collection brings together equipment for trails, campsites and changing terrain. Discover considered essentials for your next journey into the landscape.",
+
+    philosophy:
+      "Every journey begins with preparation. Understanding the terrain, carrying the appropriate equipment and respecting the environment are fundamental to the outdoor experience.",
+
+    image: images.collections.expedition,
+
+    imageReady: Boolean(
+      images.collections.expedition
+    ),
+
+    imageAlt:
+      "Expansive mountain landscape and rugged outdoor terrain",
+
+    background: "#142820",
+
+    accent: "#D6C39E",
+
+    categories: [
+      "outdoor-adventure",
+    ],
+
+    principles: [
+      {
+        title: "Prepared for the journey",
+
+        description:
+          "Explore equipment for carrying essentials and organising your outdoor adventure.",
+      },
+
+      {
+        title: "Understanding terrain",
+
+        description:
+          "Discover footwear and accessories suited to different outdoor environments.",
+      },
+
+      {
+        title: "Time outdoors",
+
+        description:
+          "Equipment for camping, exploration and spending time beyond familiar surroundings.",
+      },
+    ],
+  },
+];
+
+export function getCollectionBySlug(
+  slug: string
+): Collection | undefined {
+  return collections.find(
+    (collection) =>
+      collection.slug === slug
+  );
+}
+
+export function getCollectionProducts(
+  collection: Collection
+): Product[] {
+  return products.filter((product) => {
+    if (
+      collection.productIds &&
+      collection.productIds.length > 0
+    ) {
+      return collection.productIds.includes(
+        product.id
+      );
+    }
+
+    return collection.categories.includes(
+      product.category
+    );
+  });
+}
+
+export function getOtherCollections(
+  slug: string
+): Collection[] {
+  return collections.filter(
+    (collection) =>
+      collection.slug !== slug
+  );
+}
+
+========================================
+FILE: src/data/products.ts
+========================================
+import { cricketProducts } from "./products/cricket";
+import { footballProducts } from "./products/football";
+import { basketballProducts } from "./products/basketball";
+import { tennisProducts } from "./products/tennis";
+import { badmintonProducts } from "./products/badminton";
+import { fitnessProducts } from "./products/fitness";
+import { outdoorProducts } from "./products/outdoor";
+
+import type { Product } from "@/types/product";
+
+export const products: Product[] = [
+  ...cricketProducts,
+  ...footballProducts,
+  ...basketballProducts,
+  ...tennisProducts,
+  ...badmintonProducts,
+  ...fitnessProducts,
+  ...outdoorProducts,
+];
+
+export const featuredProducts = products.filter(
+  (product) => product.featured
+);
+
+export function getProductBySlug(slug: string) {
+  return products.find(
+    (product) => product.slug === slug
+  );
+}
+
+export function getProductsByCategory(
+  category: string
+) {
+  return products.filter(
+    (product) => product.category === category
+  );
+}
+
+export function getRelatedProducts(
+  product: Product,
+  limit = 4
+) {
+  return products
+    .filter(
+      (item) =>
+        item.id !== product.id &&
+        item.category === product.category
+    )
+    .slice(0, limit);
+}
+
+export function getProductSubcategories(
+  category = "all"
+) {
+  const items =
+    category === "all"
+      ? products
+      : getProductsByCategory(category);
+
+  return Array.from(
+    new Set(
+      items.map((product) => product.subcategory)
+    )
+  ).sort();
+}
+
+export function getProductPriceRange() {
+  const prices = products.map(
+    (product) => product.price
+  );
+
+  return {
+    min: Math.min(...prices),
+    max: Math.max(...prices),
+  };
+}
+
+========================================
+FILE: src/data/products/cricket.ts
+========================================
+import { unsplash } from "@/data/unsplash";
+import type { Product } from "@/types/product";
+
+export const cricketProducts: Product[] = [
+  {
+    id: "FW-CR-001",
+    slug: "heritage-english-willow-bat",
+    name: "Heritage Willow Bat",
+    category: "cricket",
+    subcategory: "Cricket Bats",
+
+    price: 18999,
+
+    shortDescription: "English willow construction",
+
+    description:
+      "A traditionally shaped cricket bat with an English willow blade, contoured profile and textured handle grip.",
+
+    images: [
+      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+    ],
+
+    imageReady: true,
+
+    material: "English willow",
+    color: "Natural willow / Burgundy",
+
+    featured: true,
+    inStock: true,
+
+    variants: [
+      { id: "sh", name: "Short Handle" },
+      { id: "lh", name: "Long Handle" },
+    ],
+
+    specifications: [
+      { label: "Blade", value: "English willow" },
+      { label: "Handle", value: "Cane construction" },
+      { label: "Grip", value: "Textured rubber" },
+      { label: "Profile", value: "Traditional" },
+    ],
+
+    engineeringHref: "/engineering/cricket-bat/",
+  },
+
+  {
+    id: "FW-CR-002",
+    slug: "heritage-red-leather-ball",
+    name: "Heritage Leather Ball",
+    category: "cricket",
+    subcategory: "Cricket Balls",
+
+    price: 2499,
+
+    shortDescription: "Traditional stitched leather",
+
+    description:
+      "A red leather cricket ball featuring a stitched seam and traditional layered internal construction.",
+
+    images: [
+      "/images/cricket/anatomy/ball-complete.png",
+      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+    ],
+
+    imageReady: true,
+
+    material: "Leather",
+    color: "Oxblood red",
+
+    featured: true,
+    inStock: true,
+
+    variants: [
+      { id: "standard", name: "Standard" },
+    ],
+
+    specifications: [
+      { label: "Exterior", value: "Leather" },
+      { label: "Seam", value: "Stitched" },
+      { label: "Interior", value: "Wound yarn" },
+      { label: "Core", value: "Cork based" },
+    ],
+
+    engineeringHref: "/engineering/cricket-ball/",
+  },
+
+  {
+    id: "FW-CR-003",
+    slug: "heritage-cricket-helmet",
+    name: "Heritage Cricket Helmet",
+    category: "cricket",
+    subcategory: "Cricket Helmets",
+
+    price: 7499,
+
+    shortDescription: "Contoured shell construction",
+
+    description:
+      "A cricket helmet concept featuring a contoured outer shell, internal padding and a protective grille.",
+
+    images: [
+      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+    ],
+
+    imageReady: true,
+
+    material: "Composite shell",
+    color: "British racing green",
+
+    featured: true,
+    inStock: true,
+
+    variants: [
+      { id: "s", name: "Small" },
+      { id: "m", name: "Medium" },
+      { id: "l", name: "Large" },
+    ],
+
+    specifications: [
+      { label: "Shell", value: "Composite concept" },
+      { label: "Interior", value: "Layered padding" },
+      { label: "Grille", value: "Metal construction" },
+      { label: "Fit", value: "Adjustable concept" },
+    ],
+
+    engineeringHref: "/engineering/cricket-helmet/",
+  },
+
+  {
+    id: "FW-CR-004",
+    slug: "heritage-batting-gloves",
+    name: "Heritage Batting Gloves",
+    category: "cricket",
+    subcategory: "Cricket Gloves",
+
+    price: 3999,
+
+    shortDescription: "Segmented construction",
+
+    description:
+      "Traditional batting gloves with segmented fingers, a textured palm and an adjustable wrist closure.",
+
+    images: [
+      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+    ],
+
+    imageReady: true,
+
+    material: "Leather and textile",
+    color: "White / Forest green",
+
+    featured: true,
+    inStock: true,
+
+    variants: [
+      { id: "rh", name: "Right Hand" },
+      { id: "lh", name: "Left Hand" },
+    ],
+
+    specifications: [
+      { label: "Palm", value: "Leather" },
+      { label: "Construction", value: "Segmented" },
+      { label: "Closure", value: "Adjustable wrist strap" },
+    ],
+  },
+];
+
+========================================
+FILE: src/data/products/football.ts
+========================================
+import { unsplash } from "@/data/unsplash";
+import type { Product } from "@/types/product";
+
+export const footballProducts: Product[] = [
+  {
+    id: "FW-FT-001",
+    slug: "heritage-match-football",
+    name: "Heritage Match Football",
+    category: "football",
+    subcategory: "Footballs",
+    price: 3499,
+    shortDescription: "Textured match ball construction",
+    description:
+      "A traditionally styled football with a textured exterior, geometric panel construction and a restrained heritage colour palette.",
+    images: [
+      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Synthetic leather",
+    color: "White / Forest green",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "4", name: "Size 4" },
+      { id: "5", name: "Size 5" },
+    ],
+    specifications: [
+      { label: "Exterior", value: "Synthetic leather" },
+      { label: "Surface", value: "Textured" },
+      { label: "Construction", value: "Panelled" },
+    ],
+  },
+  {
+    id: "FW-FT-002",
+    slug: "heritage-firm-ground-boots",
+    name: "Heritage Ground Boots",
+    category: "football",
+    subcategory: "Football Boots",
+    price: 8499,
+    shortDescription: "Contoured firm-ground silhouette",
+    description:
+      "Football boots with a streamlined upper, traditional lace closure and a moulded stud configuration.",
+    images: [
+      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Synthetic upper",
+    color: "Carbon black / Burgundy",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "7", name: "UK 7" },
+      { id: "8", name: "UK 8" },
+      { id: "9", name: "UK 9" },
+      { id: "10", name: "UK 10" },
+    ],
+    specifications: [
+      { label: "Upper", value: "Synthetic" },
+      { label: "Closure", value: "Lace-up" },
+      { label: "Outsole", value: "Moulded studs" },
+    ],
+  },
+  {
+    id: "FW-FT-003",
+    slug: "heritage-goalkeeper-gloves",
+    name: "Heritage Keeper Gloves",
+    category: "football",
+    subcategory: "Goalkeeper Gloves",
+    price: 4299,
+    shortDescription: "Textured latex palm",
+    description:
+      "Goalkeeper gloves with a latex palm, flexible finger construction and adjustable wrist closure.",
+    images: [
+      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Latex and textile",
+    color: "Forest green / White",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "8", name: "Size 8" },
+      { id: "9", name: "Size 9" },
+      { id: "10", name: "Size 10" },
+    ],
+    specifications: [
+      { label: "Palm", value: "Latex" },
+      { label: "Backhand", value: "Textile" },
+      { label: "Closure", value: "Adjustable strap" },
+    ],
+  },
+  {
+    id: "FW-FT-004",
+    slug: "heritage-shin-guards",
+    name: "Heritage Shin Guards",
+    category: "football",
+    subcategory: "Shin Guards",
+    price: 1499,
+    shortDescription: "Contoured shell and padded lining",
+    description:
+      "A compact shin guard concept with a shaped exterior shell and padded interior.",
+    images: [
+      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Polymer and foam",
+    color: "Carbon black",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "s", name: "Small" },
+      { id: "m", name: "Medium" },
+      { id: "l", name: "Large" },
+    ],
+    specifications: [
+      { label: "Shell", value: "Moulded polymer" },
+      { label: "Lining", value: "Foam" },
+      { label: "Shape", value: "Contoured" },
+    ],
+  },
+];
+
+========================================
+FILE: src/data/products/basketball.ts
+========================================
+import { unsplash } from "@/data/unsplash";
+import type { Product } from "@/types/product";
+
+export const basketballProducts: Product[] = [
+  {
+    id: "FW-BK-001",
+    slug: "heritage-court-basketball",
+    name: "Heritage Court Basketball",
+    category: "basketball",
+    subcategory: "Basketballs",
+    price: 3299,
+    shortDescription: "Pebbled composite exterior",
+    description:
+      "A classic basketball with a pebbled exterior, recessed channels and a traditional warm leather colour.",
+    images: [
+      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Composite leather",
+    color: "Burnt orange",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "6", name: "Size 6" },
+      { id: "7", name: "Size 7" },
+    ],
+    specifications: [
+      { label: "Exterior", value: "Composite leather" },
+      { label: "Texture", value: "Pebbled" },
+      { label: "Channels", value: "Recessed" },
+    ],
+  },
+  {
+    id: "FW-BK-002",
+    slug: "heritage-court-shoes",
+    name: "Heritage Court Shoes",
+    category: "basketball",
+    subcategory: "Basketball Shoes",
+    price: 9499,
+    shortDescription: "Structured high-top silhouette",
+    description:
+      "High-top basketball footwear with layered textile panels, a cushioned midsole and patterned rubber outsole.",
+    images: [
+      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Textile and rubber",
+    color: "White / Burgundy",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "7", name: "UK 7" },
+      { id: "8", name: "UK 8" },
+      { id: "9", name: "UK 9" },
+      { id: "10", name: "UK 10" },
+    ],
+    specifications: [
+      { label: "Upper", value: "Layered textile" },
+      { label: "Midsole", value: "Foam" },
+      { label: "Outsole", value: "Rubber" },
+    ],
+  },
+  {
+    id: "FW-BK-003",
+    slug: "heritage-training-jersey",
+    name: "Heritage Court Jersey",
+    category: "basketball",
+    subcategory: "Sportswear",
+    price: 2499,
+    shortDescription: "Lightweight mesh construction",
+    description:
+      "A sleeveless basketball training jersey with a relaxed athletic silhouette and contrast edge detailing.",
+    images: [
+      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Polyester mesh",
+    color: "British racing green",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "s", name: "Small" },
+      { id: "m", name: "Medium" },
+      { id: "l", name: "Large" },
+      { id: "xl", name: "Extra Large" },
+    ],
+    specifications: [
+      { label: "Fabric", value: "Polyester mesh" },
+      { label: "Fit", value: "Relaxed athletic" },
+      { label: "Sleeves", value: "Sleeveless" },
+    ],
+  },
+  {
+    id: "FW-BK-004",
+    slug: "heritage-court-equipment-bag",
+    name: "Heritage Court Bag",
+    category: "basketball",
+    subcategory: "Equipment Bags",
+    price: 5499,
+    shortDescription: "Structured equipment storage",
+    description:
+      "A court-side equipment bag with a spacious main compartment, adjustable straps and separate accessory storage.",
+    images: [
+      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Woven nylon",
+    color: "Carbon black",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "standard", name: "Standard" },
+    ],
+    specifications: [
+      { label: "Exterior", value: "Woven nylon" },
+      { label: "Closure", value: "Zip" },
+      { label: "Straps", value: "Adjustable" },
+    ],
+  },
+];
+
+========================================
+FILE: src/data/products/tennis.ts
+========================================
+import { unsplash } from "@/data/unsplash";
+import type { Product } from "@/types/product";
+
+export const tennisProducts: Product[] = [
+  {
+    id: "FW-TN-001",
+    slug: "heritage-tennis-racket",
+    name: "Heritage Tennis Racket",
+    category: "tennis",
+    subcategory: "Tennis Rackets",
+    price: 12999,
+    shortDescription: "Graphite frame construction",
+    description:
+      "A graphite tennis racket with a refined oval head, traditional string pattern and textured handle grip.",
+    images: [
+      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Graphite composite",
+    color: "Forest green / Natural white",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "g2", name: "Grip 2" },
+      { id: "g3", name: "Grip 3" },
+      { id: "g4", name: "Grip 4" },
+    ],
+    specifications: [
+      { label: "Frame", value: "Graphite composite" },
+      { label: "Head", value: "Oval" },
+      { label: "Grip", value: "Textured synthetic" },
+    ],
+  },
+  {
+    id: "FW-TN-002",
+    slug: "heritage-tennis-balls",
+    name: "Heritage Tennis Balls",
+    category: "tennis",
+    subcategory: "Tennis Balls",
+    price: 999,
+    shortDescription: "Felt-covered rubber construction",
+    description:
+      "A set of traditional tennis balls with a felt-covered exterior and rubber core.",
+    images: [
+      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Felt and rubber",
+    color: "Optic yellow",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "3", name: "Pack of 3" },
+      { id: "6", name: "Pack of 6", price: 1799 },
+    ],
+    specifications: [
+      { label: "Exterior", value: "Felt" },
+      { label: "Core", value: "Rubber" },
+      { label: "Construction", value: "Spherical" },
+    ],
+  },
+  {
+    id: "FW-TN-003",
+    slug: "heritage-tennis-racket-bag",
+    name: "Heritage Racket Bag",
+    category: "tennis",
+    subcategory: "Racket Bags",
+    price: 6499,
+    shortDescription: "Dedicated racket compartments",
+    description:
+      "An elongated racket bag with dedicated equipment storage, adjustable shoulder straps and subtle contrast detailing.",
+    images: [
+      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Woven polyester",
+    color: "Burgundy / Black",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "standard", name: "Standard" },
+    ],
+    specifications: [
+      { label: "Exterior", value: "Woven polyester" },
+      { label: "Storage", value: "Multiple compartments" },
+      { label: "Carry system", value: "Shoulder straps" },
+    ],
+  },
+  {
+    id: "FW-TN-004",
+    slug: "heritage-baseline-shoes",
+    name: "Heritage Baseline Shoes",
+    category: "tennis",
+    subcategory: "Tennis Shoes",
+    price: 7999,
+    shortDescription: "Low-profile court footwear",
+    description:
+      "Low-profile tennis shoes with a structured upper, cushioned interior and patterned rubber outsole.",
+    images: [
+      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Textile and rubber",
+    color: "White / Forest green",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "7", name: "UK 7" },
+      { id: "8", name: "UK 8" },
+      { id: "9", name: "UK 9" },
+      { id: "10", name: "UK 10" },
+    ],
+    specifications: [
+      { label: "Upper", value: "Structured textile" },
+      { label: "Outsole", value: "Rubber" },
+      { label: "Closure", value: "Lace-up" },
+    ],
+  },
+];
+
+========================================
+FILE: src/data/products/badminton.ts
+========================================
+import { unsplash } from "@/data/unsplash";
+import type { Product } from "@/types/product";
+
+export const badmintonProducts: Product[] = [
+  {
+    id: "FW-BD-001",
+    slug: "heritage-badminton-racket",
+    name: "Heritage Feather Racket",
+    category: "badminton",
+    subcategory: "Badminton Rackets",
+    price: 8999,
+    shortDescription: "Slim carbon composite frame",
+    description:
+      "A badminton racket with a slender shaft, lightweight frame concept and textured handle.",
+    images: [
+      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Carbon composite",
+    color: "Slate / Brass",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "standard", name: "Standard" },
+    ],
+    specifications: [
+      { label: "Frame", value: "Carbon composite" },
+      { label: "Shaft", value: "Slim profile" },
+      { label: "Grip", value: "Synthetic wrap" },
+    ],
+  },
+  {
+    id: "FW-BD-002",
+    slug: "heritage-feather-shuttlecocks",
+    name: "Heritage Shuttlecocks",
+    category: "badminton",
+    subcategory: "Shuttlecocks",
+    price: 1899,
+    shortDescription: "Traditional feather construction",
+    description:
+      "A tube of traditionally constructed feather shuttlecocks with shaped cork-based heads.",
+    images: [
+      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Feather and cork",
+    color: "White / Natural cork",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "12", name: "Pack of 12" },
+    ],
+    specifications: [
+      { label: "Skirt", value: "Feathers" },
+      { label: "Base", value: "Cork based" },
+      { label: "Packaging", value: "Cylindrical tube" },
+    ],
+  },
+  {
+    id: "FW-BD-003",
+    slug: "heritage-indoor-court-shoes",
+    name: "Heritage Indoor Shoes",
+    category: "badminton",
+    subcategory: "Badminton Shoes",
+    price: 6999,
+    shortDescription: "Low-profile indoor court design",
+    description:
+      "Indoor court shoes with breathable textile panels, a shaped midsole and rubber outsole.",
+    images: [
+      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Mesh and rubber",
+    color: "White / Slate blue",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "7", name: "UK 7" },
+      { id: "8", name: "UK 8" },
+      { id: "9", name: "UK 9" },
+      { id: "10", name: "UK 10" },
+    ],
+    specifications: [
+      { label: "Upper", value: "Mesh textile" },
+      { label: "Midsole", value: "Foam" },
+      { label: "Outsole", value: "Rubber" },
+    ],
+  },
+  {
+    id: "FW-BD-004",
+    slug: "heritage-badminton-equipment-bag",
+    name: "Heritage Feather Bag",
+    category: "badminton",
+    subcategory: "Racket Bags",
+    price: 4499,
+    shortDescription: "Compact racket storage",
+    description:
+      "A streamlined badminton equipment bag with separate racket and accessory compartments.",
+    images: [
+      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Woven nylon",
+    color: "Slate / Carbon black",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "standard", name: "Standard" },
+    ],
+    specifications: [
+      { label: "Exterior", value: "Woven nylon" },
+      { label: "Closure", value: "Zip" },
+      { label: "Strap", value: "Adjustable" },
+    ],
+  },
+];
+
+========================================
+FILE: src/data/products/fitness.ts
+========================================
+import { unsplash } from "@/data/unsplash";
+import type { Product } from "@/types/product";
+
+export const fitnessProducts: Product[] = [
+  {
+    id: "FW-FI-001",
+    slug: "heritage-training-dumbbells",
+    name: "Heritage Training Dumbbells",
+    category: "fitness",
+    subcategory: "Dumbbells",
+    price: 3999,
+    shortDescription: "Hexagonal rubber-coated construction",
+    description:
+      "A pair of hexagonal dumbbells with rubber-coated heads and textured metal handles.",
+    images: [
+      unsplash("photo-1534438327276-14e5300c3a48", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Steel and rubber",
+    color: "Carbon black",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "5", name: "5 kg Pair" },
+      { id: "10", name: "10 kg Pair", price: 6999 },
+      { id: "15", name: "15 kg Pair", price: 9499 },
+    ],
+    specifications: [
+      { label: "Core", value: "Steel" },
+      { label: "Exterior", value: "Rubber coating" },
+      { label: "Handle", value: "Textured metal" },
+    ],
+  },
+  {
+    id: "FW-FI-002",
+    slug: "heritage-cast-iron-kettlebell",
+    name: "Heritage Iron Kettlebell",
+    category: "fitness",
+    subcategory: "Kettlebells",
+    price: 3499,
+    shortDescription: "Traditional cast iron construction",
+    description:
+      "A traditionally shaped kettlebell with an integrated handle and matte exterior finish.",
+    images: [
+      unsplash("photo-1534438327276-14e5300c3a48", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Cast iron",
+    color: "Matte black",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "8", name: "8 kg" },
+      { id: "12", name: "12 kg", price: 4499 },
+      { id: "16", name: "16 kg", price: 5499 },
+    ],
+    specifications: [
+      { label: "Construction", value: "Cast iron" },
+      { label: "Handle", value: "Integrated" },
+      { label: "Finish", value: "Matte" },
+    ],
+  },
+  {
+    id: "FW-FI-003",
+    slug: "heritage-resistance-band-set",
+    name: "Heritage Resistance Set",
+    category: "fitness",
+    subcategory: "Resistance Bands",
+    price: 1999,
+    shortDescription: "Progressive resistance bands",
+    description:
+      "A collection of resistance bands in varying thicknesses for mobility and conditioning exercises.",
+    images: [
+      unsplash("photo-1534438327276-14e5300c3a48", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Natural rubber",
+    color: "Forest green / Burgundy / Black",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "set", name: "Complete Set" },
+    ],
+    specifications: [
+      { label: "Material", value: "Natural rubber" },
+      { label: "Construction", value: "Continuous loop" },
+      { label: "Resistance", value: "Multiple levels" },
+    ],
+  },
+  {
+    id: "FW-FI-004",
+    slug: "heritage-training-mat",
+    name: "Heritage Training Mat",
+    category: "fitness",
+    subcategory: "Exercise Mats",
+    price: 2999,
+    shortDescription: "Textured cushioned surface",
+    description:
+      "A rollable exercise mat with a textured surface, cushioned construction and understated branding.",
+    images: [
+      unsplash("photo-1534438327276-14e5300c3a48", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Textured elastomer",
+    color: "British racing green",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "standard", name: "Standard" },
+    ],
+    specifications: [
+      { label: "Surface", value: "Textured" },
+      { label: "Construction", value: "Cushioned" },
+      { label: "Storage", value: "Rollable" },
+    ],
+  },
+];
+
+========================================
+FILE: src/data/products/outdoor.ts
+========================================
+import { unsplash } from "@/data/unsplash";
+import type { Product } from "@/types/product";
+
+export const outdoorProducts: Product[] = [
+  {
+    id: "FW-OD-001",
+    slug: "heritage-expedition-backpack",
+    name: "Heritage Expedition Backpack",
+    category: "outdoor-adventure",
+    subcategory: "Backpacks",
+    price: 8999,
+    shortDescription: "Structured expedition storage",
+    description:
+      "An outdoor backpack with multiple storage compartments, adjustable shoulder straps and a structured carrying system.",
+    images: [
+      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Ripstop nylon",
+    color: "Olive green / Carbon black",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "35", name: "35 Litres" },
+      { id: "45", name: "45 Litres", price: 10999 },
+    ],
+    specifications: [
+      { label: "Exterior", value: "Ripstop nylon" },
+      { label: "Straps", value: "Adjustable" },
+      { label: "Storage", value: "Multiple compartments" },
+    ],
+  },
+  {
+    id: "FW-OD-002",
+    slug: "heritage-terrain-boots",
+    name: "Heritage Terrain Boots",
+    category: "outdoor-adventure",
+    subcategory: "Trekking Boots",
+    price: 11999,
+    shortDescription: "Structured outdoor footwear",
+    description:
+      "Outdoor boots with a textured upper, padded ankle collar and deeply patterned rubber outsole.",
+    images: [
+      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Leather and textile",
+    color: "Earth brown / Olive",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "7", name: "UK 7" },
+      { id: "8", name: "UK 8" },
+      { id: "9", name: "UK 9" },
+      { id: "10", name: "UK 10" },
+    ],
+    specifications: [
+      { label: "Upper", value: "Leather and textile" },
+      { label: "Outsole", value: "Patterned rubber" },
+      { label: "Closure", value: "Lace-up" },
+    ],
+  },
+  {
+    id: "FW-OD-003",
+    slug: "heritage-expedition-tent",
+    name: "Heritage Expedition Tent",
+    category: "outdoor-adventure",
+    subcategory: "Camping Tents",
+    price: 15999,
+    shortDescription: "Compact dome construction",
+    description:
+      "A dome-style camping tent concept with a lightweight pole structure, mesh ventilation panels and integrated groundsheet.",
+    images: [
+      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Polyester and aluminium",
+    color: "Olive green",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "2", name: "Two Person" },
+      { id: "4", name: "Four Person", price: 19999 },
+    ],
+    specifications: [
+      { label: "Fabric", value: "Polyester" },
+      { label: "Structure", value: "Aluminium poles" },
+      { label: "Shape", value: "Dome" },
+    ],
+  },
+  {
+    id: "FW-OD-004",
+    slug: "heritage-trekking-poles",
+    name: "Heritage Trekking Poles",
+    category: "outdoor-adventure",
+    subcategory: "Trekking Accessories",
+    price: 4499,
+    shortDescription: "Adjustable telescopic construction",
+    description:
+      "A pair of telescopic trekking poles with contoured handles, adjustable wrist straps and segmented shafts.",
+    images: [
+      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+    ],
+    imageReady: true,
+    material: "Aluminium and cork",
+    color: "Carbon black / Natural cork",
+    featured: false,
+    inStock: true,
+    variants: [
+      { id: "pair", name: "Pair" },
+    ],
+    specifications: [
+      { label: "Shaft", value: "Aluminium" },
+      { label: "Handle", value: "Cork" },
+      { label: "Construction", value: "Telescopic" },
+    ],
+  },
+];
+
+========================================
+FILE: src/components/shared/CampaignImage.tsx
+========================================
+"use client";
+
+/* eslint-disable @next/next/no-img-element */
+
+import { useState } from "react";
+import Image from "next/image";
+
+import { cn } from "@/lib/utils";
+
+import {
+  isUnsplashImage,
+  getUnsplashSrcSet,
+} from "@/data/unsplash";
+
+interface CampaignImageProps {
+  src: string;
+  alt: string;
+  className?: string;
+  imageClassName?: string;
+  background?: string;
+  sizes?: string;
+  priority?: boolean;
+  fit?: "cover" | "contain";
+  placeholderLabel?: string;
+}
+
+export default function CampaignImage({
+  src,
+  alt,
+  className,
+  imageClassName,
+  background = "#E9ECE8",
+  sizes = "100vw",
+  priority = false,
+  fit = "cover",
+  placeholderLabel,
+}: CampaignImageProps) {
+  const [failedSource, setFailedSource] =
+    useState<string | null>(null);
+
+  const failed =
+    !src || failedSource === src;
+
+  const remote =
+    isUnsplashImage(src);
+
+  const imageStyles = cn(
+    fit === "cover"
+      ? "object-cover"
+      : "object-contain",
+
+    imageClassName
+  );
+
+  return (
+    <div
+      className={cn(
+        "relative isolate overflow-hidden",
+        className
+      )}
+      style={{
+        backgroundColor: background,
+      }}
+    >
+      {!failed ? (
+        remote ? (
+          <img
+            key={src}
+            src={src}
+            srcSet={getUnsplashSrcSet(src)}
+            sizes={sizes}
+            alt={alt}
+            loading={
+              priority ? "eager" : "lazy"
+            }
+            fetchPriority={
+              priority ? "high" : "auto"
+            }
+            decoding="async"
+            draggable={false}
+            onError={() =>
+              setFailedSource(src)
+            }
+            className={cn(
+              "absolute inset-0 h-full w-full",
+              imageStyles
+            )}
+          />
+        ) : (
+          <Image
+            key={src}
+            src={src}
+            alt={alt}
+            fill
+            priority={priority}
+            sizes={sizes}
+            unoptimized
+            draggable={false}
+            onError={() =>
+              setFailedSource(src)
+            }
+            className={imageStyles}
+          />
+        )
+      ) : (
+        <div
+          aria-hidden="true"
+          className="
+            absolute
+            inset-0
+            flex
+            items-center
+            justify-center
+            p-8
+          "
+        >
+          <span
+            className="
+              max-w-[220px]
+              text-center
+              font-interface
+              text-sm
+              tracking-[0.08em]
+              text-current
+              opacity-35
+            "
+          >
+            {placeholderLabel ?? alt}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+========================================
+FILE: src/components/product/ProductCard.tsx
+========================================
+
+import Link from "next/link";
+
+import ProductPrice from "./ProductPrice";
+import WishlistButton from "./WishlistButton";
+
+import CampaignImage from
+  "@/components/shared/CampaignImage";
+
+import { isUnsplashImage } from "@/data/unsplash";
+import { cn } from "@/lib/utils";
+
+import type { Product } from "@/types/product";
+
+interface ProductCardProps {
+  product: Product;
+}
+
+export default function ProductCard({
+  product,
+}: ProductCardProps) {
+  const image = product.images[0] ?? "";
+
+  const isRemoteImage = isUnsplashImage(image);
+
+  return (
+    <article className="group min-w-0">
+      {/* Product image */}
+
+      <div
+        className="
+          relative isolate
+          aspect-[4/5]
+          overflow-hidden
+          bg-field-silver
+        "
+      >
+        <Link
+          href={`/products/${product.slug}/`}
+          aria-label={`Discover ${product.name}`}
+          className="absolute inset-0"
+        >
+          {product.imageReady && image ? (
+            <CampaignImage
+              src={image}
+              alt={product.name}
+              background="transparent"
+              fit={
+                isRemoteImage
+                  ? "cover"
+                  : "contain"
+              }
+              sizes="
+                (max-width: 640px) 50vw,
+                (max-width: 1024px) 33vw,
+                25vw
+              "
+              className="h-full w-full"
+              imageClassName={cn(
+                `
+                  object-center
+                  transition-transform
+                  duration-700
+                  group-hover:scale-105
+                  motion-reduce:transform-none
+                `,
+                isRemoteImage
+                  ? "p-0"
+                  : "p-5 sm:p-8 lg:p-12"
+              )}
+            />
+          ) : (
+            <div
+              className="
+                absolute inset-0
+                flex items-center
+                justify-center p-5
+                text-center
+              "
+            >
+              <span
+                className="
+                  max-w-[200px]
+                  font-display text-xl
+                  text-field-muted
+                  md:text-2xl
+                "
+              >
+                {product.name}
+              </span>
+            </div>
+          )}
+
+          {/* Product discovery hover */}
+
+          <div
+            className="
+              absolute inset-x-0 bottom-0
+              translate-y-full
+              bg-field-green px-4 py-4
+              text-center font-interface
+              text-sm text-white
+              transition-transform
+              duration-300
+              group-hover:translate-y-0
+              group-focus-within:translate-y-0
+              motion-reduce:transition-none
+            "
+          >
+            Discover product
+          </div>
+        </Link>
+
+        {/* Wishlist button */}
+
+        <div
+          className="
+            absolute right-3 top-3
+            z-10
+          "
+        >
+          <WishlistButton
+            productId={product.id}
+            className="
+              h-10 w-10
+              border-field-border
+              [&_svg]:h-[19px]
+              [&_svg]:w-[19px]
+            "
+          />
+        </div>
+      </div>
+
+      {/* Product information */}
+
+      <Link
+        href={`/products/${product.slug}/`}
+        className="mt-4 block"
+      >
+        <h3
+          className="
+            font-interface
+            text-base font-medium
+            leading-snug
+            text-field-green
+            md:text-lg
+          "
+        >
+          {product.name}
+        </h3>
+
+        <p
+          className="
+            mt-2 line-clamp-2
+            text-xs leading-relaxed
+            text-field-muted
+            md:text-sm
+          "
+        >
+          {product.shortDescription}
+        </p>
+
+        <div className="mt-3">
+          <ProductPrice
+            price={product.price}
+            originalPrice={
+              product.originalPrice
+            }
+          />
+        </div>
+      </Link>
+    </article>
+  );
+}
+
+
+========================================
+FILE: src/components/product/ProductGallery.tsx
+========================================
+"use client";
+
+import {
+  useState,
+  useRef,
+  useEffect,
+  useCallback,
+  type PointerEvent,
+} from "react";
+
+import {
+  ZoomIn,
+  ZoomOut,
+  RotateCcw,
+  Maximize,
+  Minimize,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  ChevronDown,
+  X,
+} from "lucide-react";
+
+import CampaignImage from
+  "@/components/shared/CampaignImage";
+
+import type { Product } from "@/types/product";
+
+import { cn } from "@/lib/utils";
+
+interface ProductGalleryProps {
+  product: Product;
+}
+
+interface Position {
+  x: number;
+  y: number;
+}
+
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 3;
+
+export default function ProductGallery({
+  product,
+}: ProductGalleryProps) {
+  const availableImages = product.imageReady
+    ? product.images.filter(Boolean)
+    : [];
+
+  const [activeIndex, setActiveIndex] =
+    useState(0);
+
+  const [zoom, setZoom] = useState(1);
+
+  const [position, setPosition] =
+    useState<Position>({
+      x: 0,
+      y: 0,
+    });
+
+  const [fullscreen, setFullscreen] =
+    useState(false);
+
+  const [dragging, setDragging] =
+    useState(false);
+
+  const viewportRef =
+    useRef<HTMLDivElement>(null);
+
+  const dialogRef =
+    useRef<HTMLDialogElement>(null);
+
+  const fullscreenButtonRef =
+    useRef<HTMLButtonElement>(null);
+
+  const dragRef = useRef<{
+    x: number;
+    y: number;
+    startX: number;
+    startY: number;
+  } | null>(null);
+
+  const activeImage =
+    availableImages[activeIndex] ?? "";
+
+  const constrain = useCallback(
+    (
+      nextPosition: Position,
+      nextZoom: number
+    ): Position => {
+      const viewport = viewportRef.current;
+
+      if (!viewport || nextZoom <= 1) {
+        return { x: 0, y: 0 };
+      }
+
+      const maxX =
+        (viewport.clientWidth *
+          (nextZoom - 1)) /
+        2;
+
+      const maxY =
+        (viewport.clientHeight *
+          (nextZoom - 1)) /
+        2;
+
+      return {
+        x: Math.min(
+          maxX,
+          Math.max(-maxX, nextPosition.x)
+        ),
+
+        y: Math.min(
+          maxY,
+          Math.max(-maxY, nextPosition.y)
+        ),
+      };
+    },
+    []
+  );
+
+  function resetView() {
+    setZoom(1);
+    setPosition({ x: 0, y: 0 });
+  }
+
+  function changeZoom(value: number) {
+    const nextZoom = Math.min(
+      MAX_ZOOM,
+      Math.max(MIN_ZOOM, value)
+    );
+
+    setZoom(nextZoom);
+
+    setPosition((previous) =>
+      constrain(previous, nextZoom)
+    );
+  }
+
+  function move(x: number, y: number) {
+    setPosition((previous) =>
+      constrain(
+        {
+          x: previous.x + x,
+          y: previous.y + y,
+        },
+        zoom
+      )
+    );
+  }
+
+  function selectImage(index: number) {
+    if (!availableImages.length) return;
+
+    setActiveIndex(
+      (
+        index +
+        availableImages.length
+      ) % availableImages.length
+    );
+
+    resetView();
+  }
+
+  function handlePointerDown(
+    event: PointerEvent<HTMLDivElement>
+  ) {
+    if (zoom <= 1 || !activeImage) return;
+
+    if (
+      event.pointerType === "mouse" &&
+      event.button !== 0
+    ) {
+      return;
+    }
+
+    event.currentTarget.setPointerCapture(
+      event.pointerId
+    );
+
+    dragRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      startX: position.x,
+      startY: position.y,
+    };
+
+    setDragging(true);
+  }
+
+  function handlePointerMove(
+    event: PointerEvent<HTMLDivElement>
+  ) {
+    if (!dragRef.current) return;
+
+    const drag = dragRef.current;
+
+    setPosition(
+      constrain(
+        {
+          x:
+            drag.startX +
+            event.clientX -
+            drag.x,
+
+          y:
+            drag.startY +
+            event.clientY -
+            drag.y,
+        },
+        zoom
+      )
+    );
+  }
+
+  function stopDragging() {
+    dragRef.current = null;
+    setDragging(false);
+  }
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+
+    if (!viewport || !activeImage) return;
+
+    function handleWheel(event: WheelEvent) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const multiplier =
+        event.deltaMode === 1
+          ? 16
+          : event.deltaMode === 2
+            ? viewport!.clientHeight
+            : 1;
+
+      const nextZoom = Math.min(
+        MAX_ZOOM,
+        Math.max(
+          MIN_ZOOM,
+          zoom *
+            Math.exp(
+              -event.deltaY *
+                multiplier *
+                0.002
+            )
+        )
+      );
+
+      const bounds =
+        viewport!.getBoundingClientRect();
+
+      const pointerX =
+        event.clientX -
+        bounds.left -
+        bounds.width / 2;
+
+      const pointerY =
+        event.clientY -
+        bounds.top -
+        bounds.height / 2;
+
+      const ratio = nextZoom / zoom;
+
+      setZoom(nextZoom);
+
+      setPosition((previous) =>
+        constrain(
+          {
+            x:
+              pointerX -
+              (pointerX - previous.x) *
+                ratio,
+
+            y:
+              pointerY -
+              (pointerY - previous.y) *
+                ratio,
+          },
+          nextZoom
+        )
+      );
+    }
+
+    viewport.addEventListener(
+      "wheel",
+      handleWheel,
+      { passive: false }
+    );
+
+    return () => {
+      viewport.removeEventListener(
+        "wheel",
+        handleWheel
+      );
+    };
+  }, [
+    zoom,
+    constrain,
+    fullscreen,
+    activeImage,
+  ]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+
+    if (!dialog || !fullscreen) return;
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+    const previousOverflow =
+      document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow =
+        previousOverflow;
+
+      if (dialog.open) {
+        dialog.close();
+      }
+    };
+  }, [fullscreen]);
+
+  function closeFullscreen() {
+    setFullscreen(false);
+    resetView();
+
+    requestAnimationFrame(() => {
+      fullscreenButtonRef.current?.focus();
+    });
+  }
+
+  const controlClass = `
+    flex h-10 w-10 shrink-0
+    items-center justify-center
+    border border-field-border
+    bg-white text-field-green
+    transition-colors
+    hover:bg-field-green hover:text-white
+    disabled:pointer-events-none
+    disabled:opacity-30
+  `;
+
+  function renderGallery(expanded: boolean) {
+    return (
+      <div className="min-w-0">
+        <div
+          className="
+            relative overflow-hidden
+            bg-field-silver
+          "
+        >
+          <div
+            ref={viewportRef}
+            tabIndex={0}
+            aria-label="Interactive product image. Use plus and minus to zoom, arrow keys to move."
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={stopDragging}
+            onPointerCancel={stopDragging}
+            onLostPointerCapture={stopDragging}
+            onKeyDown={(event) => {
+              if (!activeImage) return;
+
+              switch (event.key) {
+                case "+":
+                case "=":
+                  event.preventDefault();
+                  changeZoom(zoom + 0.25);
+                  break;
+
+                case "-":
+                  event.preventDefault();
+                  changeZoom(zoom - 0.25);
+                  break;
+
+                case "0":
+                  event.preventDefault();
+                  resetView();
+                  break;
+
+                case "ArrowLeft":
+                  event.preventDefault();
+                  move(-30, 0);
+                  break;
+
+                case "ArrowRight":
+                  event.preventDefault();
+                  move(30, 0);
+                  break;
+
+                case "ArrowUp":
+                  event.preventDefault();
+                  move(0, -30);
+                  break;
+
+                case "ArrowDown":
+                  event.preventDefault();
+                  move(0, 30);
+                  break;
+              }
+            }}
+            className={cn(
+              "relative isolate overflow-hidden select-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-field-brass",
+              expanded
+                ? "h-[min(65dvh,760px)]"
+                : "aspect-[4/4.5] lg:aspect-[4/5]",
+              zoom > 1
+                ? dragging
+                  ? "cursor-grabbing"
+                  : "cursor-grab"
+                : activeImage
+                  ? "cursor-zoom-in"
+                  : ""
+            )}
+            style={{
+              touchAction:
+                zoom > 1 ? "none" : "pan-y",
+            }}
+          >
+            {activeImage ? (
+              <div
+                className="
+                  pointer-events-none
+                  absolute inset-0
+                "
+                style={{
+                  transform: `
+                    translate3d(
+                      ${position.x}px,
+                      ${position.y}px,
+                      0
+                    )
+                    scale(${zoom})
+                  `,
+                  transformOrigin: "center",
+                }}
+              >
+                <CampaignImage
+                  src={activeImage}
+                  alt={product.name}
+                  background="transparent"
+                  fit="contain"
+                  priority
+                  sizes={
+                    expanded
+                      ? "90vw"
+                      : "(max-width: 1024px) 100vw, 55vw"
+                  }
+                  className="h-full w-full"
+                  imageClassName="p-8 md:p-12"
+                  placeholderLabel={product.name}
+                />
+              </div>
+            ) : (
+              <div
+                className="
+                  absolute inset-0
+                  flex flex-col
+                  items-center justify-center
+                  px-8 text-center
+                "
+              >
+                <span
+                  className="
+                    font-interface
+                    text-sm tracking-[0.2em]
+                    text-field-muted
+                  "
+                >
+                  FIELDWORK
+                </span>
+
+                <span
+                  className="
+                    mt-5 max-w-[320px]
+                    font-display
+                    text-3xl text-field-green
+                    md:text-4xl
+                  "
+                >
+                  {product.name}
+                </span>
+
+                <span
+                  className="
+                    mt-4 text-xs
+                    text-field-muted
+                  "
+                >
+                  Product photography pending
+                </span>
+              </div>
+            )}
+          </div>
+
+          {availableImages.length > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous image"
+                onClick={() =>
+                  selectImage(activeIndex - 1)
+                }
+                className={cn(
+                  controlClass,
+                  "absolute left-3 top-1/2 -translate-y-1/2"
+                )}
+              >
+                <ChevronLeft size={19} />
+              </button>
+
+              <button
+                type="button"
+                aria-label="Next image"
+                onClick={() =>
+                  selectImage(activeIndex + 1)
+                }
+                className={cn(
+                  controlClass,
+                  "absolute right-3 top-1/2 -translate-y-1/2"
+                )}
+              >
+                <ChevronRight size={19} />
+              </button>
+            </>
+          )}
+
+          <div
+            className="
+              absolute bottom-4 left-4
+              bg-white/90 px-3 py-2
+              font-mono text-xs
+              text-field-green
+            "
+          >
+            {Math.round(zoom * 100)}%
+          </div>
+
+          <button
+            ref={
+              expanded
+                ? undefined
+                : fullscreenButtonRef
+            }
+            type="button"
+            aria-label={
+              expanded
+                ? "Exit fullscreen"
+                : "Open fullscreen gallery"
+            }
+            disabled={!activeImage}
+            onClick={() => {
+              if (expanded) {
+                closeFullscreen();
+              } else {
+                resetView();
+                setFullscreen(true);
+              }
+            }}
+            className={cn(
+              controlClass,
+              "absolute bottom-4 right-4"
+            )}
+          >
+            {expanded ? (
+              <Minimize size={18} />
+            ) : (
+              <Maximize size={18} />
+            )}
+          </button>
+        </div>
+
+        {/* Image controls */}
+
+        <div
+          className="
+            flex flex-wrap
+            items-center justify-between
+            gap-3 border-x border-b
+            border-field-border p-3
+          "
+        >
+          <div className="flex gap-1.5">
+            <button
+              type="button"
+              aria-label="Zoom out"
+              disabled={zoom <= MIN_ZOOM}
+              onClick={() =>
+                changeZoom(zoom - 0.25)
+              }
+              className={controlClass}
+            >
+              <ZoomOut size={18} />
+            </button>
+
+            <button
+              type="button"
+              aria-label="Zoom in"
+              disabled={
+                zoom >= MAX_ZOOM ||
+                !activeImage
+              }
+              onClick={() =>
+                changeZoom(zoom + 0.25)
+              }
+              className={controlClass}
+            >
+              <ZoomIn size={18} />
+            </button>
+
+            <button
+              type="button"
+              aria-label="Reset image view"
+              disabled={zoom === 1}
+              onClick={resetView}
+              className={controlClass}
+            >
+              <RotateCcw size={17} />
+            </button>
+          </div>
+
+          <div className="flex gap-1">
+            {[
+              {
+                Icon: ChevronLeft,
+                label: "Move left",
+                x: -35,
+                y: 0,
+              },
+              {
+                Icon: ChevronUp,
+                label: "Move up",
+                x: 0,
+                y: -35,
+              },
+              {
+                Icon: ChevronDown,
+                label: "Move down",
+                x: 0,
+                y: 35,
+              },
+              {
+                Icon: ChevronRight,
+                label: "Move right",
+                x: 35,
+                y: 0,
+              },
+            ].map(
+              ({ Icon, label, x, y }) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-label={label}
+                  disabled={zoom <= 1}
+                  onClick={() => move(x, y)}
+                  className={controlClass}
+                >
+                  <Icon size={17} />
+                </button>
+              )
+            )}
+          </div>
+        </div>
+
+        {/* Thumbnails */}
+
+        {availableImages.length > 1 && (
+          <div
+            className="
+              mt-4 flex gap-3
+              overflow-x-auto
+            "
+          >
+            {availableImages.map(
+              (image, index) => (
+                <button
+                  key={`${image}-${index}`}
+                  type="button"
+                  aria-label={`View image ${index + 1}`}
+                  aria-pressed={
+                    activeIndex === index
+                  }
+                  onClick={() =>
+                    selectImage(index)
+                  }
+                  className={cn(
+                    "relative h-20 w-20 shrink-0 overflow-hidden border bg-field-silver md:h-24 md:w-24",
+                    activeIndex === index
+                      ? "border-field-green"
+                      : "border-field-border"
+                  )}
+                >
+                  <CampaignImage
+                    src={image}
+                    alt={`${product.name}, view ${index + 1}`}
+                    fit="contain"
+                    background="transparent"
+                    sizes="100px"
+                    className="h-full w-full"
+                    imageClassName="p-2"
+                  />
+                </button>
+              )
+            )}
+          </div>
+        )}
+
+        {activeImage && (
+          <p
+            className="
+              mt-3 font-interface
+              text-xs text-field-muted
+            "
+          >
+            Scroll over the image to zoom.
+            Drag to inspect details when zoomed in.
+          </p>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <>
+      {fullscreen ? (
+        <div
+          aria-hidden="true"
+          className="
+            aspect-[4/4.5]
+            bg-field-silver
+            lg:aspect-[4/5]
+          "
+        />
+      ) : (
+        renderGallery(false)
+      )}
+
+      <dialog
+        ref={dialogRef}
+        aria-label="Fullscreen product gallery"
+        onCancel={(event) => {
+          event.preventDefault();
+          closeFullscreen();
+        }}
+        className="
+          fixed inset-0 m-auto
+          max-h-[96dvh] w-[min(1100px,96vw)]
+          max-w-none overflow-y-auto
+          border border-field-border
+          bg-white p-4
+          backdrop:bg-black/85
+          md:p-7
+        "
+      >
+        {fullscreen && (
+          <>
+            <div
+              className="
+                mb-4 flex items-center
+                justify-between gap-4
+              "
+            >
+              <h2
+                className="
+                  font-display
+                  text-2xl text-field-green
+                "
+              >
+                {product.name}
+              </h2>
+
+              <button
+                type="button"
+                aria-label="Close gallery"
+                onClick={closeFullscreen}
+                className={controlClass}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {renderGallery(true)}
+          </>
+        )}
+      </dialog>
+    </>
+  );
+}
+
+========================================
+FILE: src/sections/home/FeaturedEquipment.tsx
+========================================
+
+"use client";
+
+import {
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
+
+import Link from "next/link";
+
+import useEmblaCarousel from
+  "embla-carousel-react";
+
+import {
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+
+import Container from "@/components/ui/Container";
+
+import CampaignImage from
+  "@/components/shared/CampaignImage";
+
+import { featuredEquipment } from "@/data/home";
+import { isUnsplashImage } from "@/data/unsplash";
+import { cn } from "@/lib/utils";
+
+const currency = new Intl.NumberFormat(
+  "en-IN",
+  {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }
+);
+
+export default function FeaturedEquipment() {
+  const [emblaRef, emblaApi] =
+    useEmblaCarousel({
+      align: "start",
+      loop: false,
+      dragFree: true,
+      containScroll: "trimSnaps",
+    });
+
+  const [progress, setProgress] =
+    useState(0);
+
+  const [canScrollPrev, setCanScrollPrev] =
+    useState(false);
+
+  const [canScrollNext, setCanScrollNext] =
+    useState(true);
+
+  const updateCarousel = useCallback(() => {
+    if (!emblaApi) return;
+
+    setProgress(
+      Math.max(
+        0,
+        Math.min(
+          1,
+          emblaApi.scrollProgress()
+        )
+      )
+    );
+
+    setCanScrollPrev(
+      emblaApi.canScrollPrev()
+    );
+
+    setCanScrollNext(
+      emblaApi.canScrollNext()
+    );
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    updateCarousel();
+
+    emblaApi.on("scroll", updateCarousel);
+    emblaApi.on("select", updateCarousel);
+    emblaApi.on("reInit", updateCarousel);
+
+    return () => {
+      emblaApi.off("scroll", updateCarousel);
+      emblaApi.off("select", updateCarousel);
+      emblaApi.off("reInit", updateCarousel);
+    };
+  }, [emblaApi, updateCarousel]);
+
+  const controlClass = `
+    flex
+    size-12
+    items-center
+    justify-center
+    border
+    border-field-border
+    text-field-green
+    transition-colors
+    duration-300
+    hover:border-field-green
+    hover:bg-field-green
+    hover:text-white
+    disabled:pointer-events-none
+    disabled:opacity-30
+  `;
+
+  return (
+    <section
+      className="
+        overflow-hidden
+        bg-white
+        pb-20
+        text-field-green
+        md:pb-28
+        xl:pb-32
+      "
+    >
+      <Container>
+        <div
+          className="
+            flex
+            flex-wrap
+            items-end
+            justify-between
+            gap-6
+            border-t
+            border-field-border
+            pt-16
+          "
+        >
+          <div>
+            <h2
+              className="
+                font-display
+                text-[clamp(2.75rem,5vw,5.5rem)]
+                leading-tight
+                tracking-[-0.035em]
+              "
+            >
+              Selected equipment.
+            </h2>
+
+            <p
+              className="
+                mt-3
+                text-[15px]
+                leading-relaxed
+                text-field-muted
+              "
+            >
+              Explore a selection from across
+              the FIELDWORK catalogue.
+            </p>
+          </div>
+
+          <div className="flex gap-2">
+            <button
+              type="button"
+              aria-label="Previous equipment"
+              disabled={!canScrollPrev}
+              onClick={() =>
+                emblaApi?.scrollPrev()
+              }
+              className={controlClass}
+            >
+              <ChevronLeft
+                size={23}
+                strokeWidth={1.4}
+              />
+            </button>
+
+            <button
+              type="button"
+              aria-label="Next equipment"
+              disabled={!canScrollNext}
+              onClick={() =>
+                emblaApi?.scrollNext()
+              }
+              className={controlClass}
+            >
+              <ChevronRight
+                size={23}
+                strokeWidth={1.4}
+              />
+            </button>
+          </div>
+        </div>
+
+        {/* Draggable catalogue */}
+
+        <div
+          ref={emblaRef}
+          className="
+            mt-10
+            cursor-grab
+            overflow-hidden
+            active:cursor-grabbing
+          "
+        >
+          <div
+            className="
+              -ml-4
+              flex
+              touch-pan-y
+              md:-ml-6
+            "
+          >
+            {featuredEquipment.map((product) => {
+              const isRemoteImage =
+                isUnsplashImage(product.image);
+
+              return (
+                <article
+                  key={product.id}
+                  className="
+                    min-w-0
+                    flex-[0_0_72%]
+                    pl-4
+                    sm:flex-[0_0_45%]
+                    md:pl-6
+                    lg:flex-[0_0_31%]
+                    xl:flex-[0_0_25%]
+                  "
+                >
+                  <Link
+                    href={product.href}
+                    className="group block"
+                  >
+                    {/* Product photograph */}
+
+                    <CampaignImage
+                      src={product.image}
+                      alt={product.name}
+                      background="#F1F3F0"
+                      className="
+                        relative
+                        aspect-[4/5]
+                        w-full
+                        overflow-hidden
+                      "
+                      fit={
+                        isRemoteImage
+                          ? "cover"
+                          : "contain"
+                      }
+                      imageClassName={cn(
+                        `
+                          h-full
+                          w-full
+                          object-center
+                          transition-transform
+                          duration-700
+                          ease-luxury
+                          group-hover:scale-[1.07]
+                        `,
+                        isRemoteImage
+                          ? "p-0"
+                          : "p-7"
+                      )}
+                      sizes="
+                        (max-width: 639px) 72vw,
+                        (max-width: 1023px) 45vw,
+                        25vw
+                      "
+                    />
+
+                    {/* Product information */}
+
+                    <div className="pt-5">
+                      <p
+                        className="
+                          font-interface
+                          text-sm
+                          text-field-muted
+                        "
+                      >
+                        {product.category}
+                      </p>
+
+                      <h3
+                        className="
+                          mt-2
+                          font-interface
+                          text-xl
+                          font-medium
+                          leading-tight
+                          transition-colors
+                          group-hover:text-field-burgundy
+                        "
+                      >
+                        {product.name}
+                      </h3>
+
+                      <p
+                        className="
+                          mt-2
+                          text-sm
+                          leading-relaxed
+                          text-field-muted
+                        "
+                      >
+                        {product.description}
+                      </p>
+
+                      <p
+                        className="
+                          mt-4
+                          font-interface
+                          text-lg
+                        "
+                      >
+                        {currency.format(product.price)}
+                      </p>
+                    </div>
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Carousel progress */}
+
+        <div
+          className="
+            mt-10
+            flex
+            items-center
+            justify-between
+            gap-8
+          "
+        >
+          <div
+            aria-hidden="true"
+            className="
+              relative
+              h-[2px]
+              max-w-[450px]
+              flex-1
+              overflow-hidden
+              bg-field-border
+            "
+          >
+            <div
+              className="
+                absolute
+                inset-y-0
+                left-0
+                w-1/4
+                bg-field-green
+              "
+              style={{
+                transform: `
+                  translateX(${progress * 300}%)
+                `,
+              }}
+            />
+          </div>
+
+          <Link
+            href="/shop/"
+            className="
+              shrink-0
+              border-b
+              border-field-green
+              pb-1
+              font-interface
+              text-base
+              hover:text-field-burgundy
+            "
+          >
+            View all equipment
+          </Link>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+
+========================================
+FILE: src/sections/home/SportsCategories.tsx
+========================================
+
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+
+import Container from "@/components/ui/Container";
+import CampaignImage from "@/components/shared/CampaignImage";
+
+import { homeCategories } from "@/data/home";
+import { cn } from "@/lib/utils";
+
+export default function SportsCategories() {
+  const [active, setActive] = useState(
+    homeCategories[0].id
+  );
+
+  return (
+    <section
+      id="sports"
+      className="
+        overflow-hidden
+        bg-white
+        py-16
+        text-field-green
+        md:py-20
+        xl:py-24
+      "
+    >
+      <Container>
+        {/* Section heading */}
+
+        <div
+          className="
+            mb-9
+            flex
+            flex-col
+            justify-between
+            gap-5
+            md:flex-row
+            md:items-end
+          "
+        >
+          <div>
+            <h2
+              className="
+                font-display
+                text-[clamp(2.75rem,5vw,5.25rem)]
+                font-normal
+                leading-[1.06]
+                tracking-[-0.035em]
+              "
+            >
+              Find your field.
+            </h2>
+
+            <p
+              className="
+                mt-4
+                max-w-[520px]
+                text-[15px]
+                leading-[1.8]
+                text-field-muted
+              "
+            >
+              Discover equipment for the sports
+              you love and the pursuits that
+              take you further.
+            </p>
+          </div>
+
+          <Link
+            href="/categories/"
+            className="
+              w-fit
+              shrink-0
+              border-b
+              border-field-green
+              pb-1
+              font-interface
+              text-[16px]
+              font-medium
+              transition-colors
+              hover:text-field-burgundy
+            "
+          >
+            Explore all sports
+          </Link>
+        </div>
+
+        {/* Retractable sports cards */}
+
+        <div
+          className="
+            flex
+            flex-col
+            gap-3
+            lg:h-[520px]
+            lg:flex-row
+            lg:gap-4
+            xl:h-[580px]
+            2xl:h-[640px]
+          "
+        >
+          {homeCategories.map((category) => {
+            const isActive =
+              active === category.id;
+
+            return (
+              <article
+                key={category.id}
+                onMouseEnter={() =>
+                  setActive(category.id)
+                }
+                onFocusCapture={() =>
+                  setActive(category.id)
+                }
+                className={cn(
+                  `
+                    group
+                    relative
+                    isolate
+                    min-w-0
+                    overflow-hidden
+                    text-white
+                    transition-[height,flex-grow]
+                    duration-700
+                    ease-[cubic-bezier(0.22,1,0.36,1)]
+                    motion-reduce:transition-none
+                    lg:h-full
+                    lg:basis-0
+                  `,
+                  isActive
+                    ? "h-[360px] sm:h-[420px] lg:grow-[3.2]"
+                    : "h-[112px] sm:h-[140px] lg:grow"
+                )}
+                style={{
+                  backgroundColor:
+                    category.background,
+                }}
+              >
+                {/* Full-bleed photograph */}
+
+                <CampaignImage
+                  src={category.image}
+                  alt={`${category.name} sporting environment`}
+                  background={category.background}
+                  fit="cover"
+                  className="
+                    absolute
+                    inset-0
+                    h-full
+                    w-full
+                  "
+                  imageClassName={cn(
+                    `
+                      object-center
+                      transition-transform
+                      duration-[1100ms]
+                      ease-[cubic-bezier(0.22,1,0.36,1)]
+                      motion-reduce:transition-none
+                    `,
+                    isActive
+                      ? "scale-100"
+                      : "scale-[1.08]"
+                  )}
+                  sizes="
+                    (max-width: 1023px) 100vw,
+                    55vw
+                  "
+                />
+
+                {/* Image contrast */}
+
+                <div
+                  aria-hidden="true"
+                  className={cn(
+                    `
+                      pointer-events-none
+                      absolute
+                      inset-0
+                      bg-black
+                      transition-opacity
+                      duration-700
+                    `,
+                    isActive
+                      ? "opacity-10"
+                      : "opacity-30"
+                  )}
+                />
+
+                <div
+                  aria-hidden="true"
+                  className="
+                    pointer-events-none
+                    absolute
+                    inset-0
+                    bg-linear-to-t
+                    from-black/85
+                    via-black/15
+                    to-transparent
+                  "
+                />
+
+                {/* Card selection surface */}
+
+                <button
+                  type="button"
+                  aria-label={`Expand ${category.name}`}
+                  aria-expanded={isActive}
+                  aria-controls={`sport-content-${category.id}`}
+                  onClick={() =>
+                    setActive(category.id)
+                  }
+                  className="
+                    absolute
+                    inset-0
+                    z-10
+                    cursor-pointer
+                    focus-visible:outline-2
+                    focus-visible:-outline-offset-4
+                    focus-visible:outline-white
+                  "
+                />
+
+                {/* Category information */}
+
+                <div
+                  className="
+                    pointer-events-none
+                    absolute
+                    inset-x-0
+                    bottom-0
+                    z-20
+                    p-5
+                    sm:p-7
+                    lg:p-5
+                    xl:p-8
+                  "
+                >
+                  <h3
+                    className={cn(
+                      `
+                        font-display
+                        font-normal
+                        leading-none
+                        tracking-[-0.025em]
+                        text-white
+                        transition-[font-size]
+                        duration-500
+                        motion-reduce:transition-none
+                      `,
+                      isActive
+                        ? "text-[clamp(2.75rem,4.5vw,5rem)]"
+                        : "text-3xl lg:text-[clamp(1.25rem,2.1vw,2.5rem)]"
+                    )}
+                  >
+                    {category.name}
+                  </h3>
+
+                  {/* Expanded content */}
+
+                  <div
+                    id={`sport-content-${category.id}`}
+                    aria-hidden={!isActive}
+                    inert={!isActive}
+                    className={cn(
+                      `
+                        grid
+                        transition-[grid-template-rows,opacity]
+                        duration-500
+                        ease-out
+                        motion-reduce:transition-none
+                      `,
+                      isActive
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    )}
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <p
+                        className="
+                          mt-4
+                          max-w-[340px]
+                          text-[15px]
+                          leading-relaxed
+                          text-white/85
+                          sm:text-base
+                        "
+                      >
+                        {category.description}
+                      </p>
+
+                      <Link
+                        href={category.href}
+                        tabIndex={isActive ? 0 : -1}
+                        className={cn(
+                          `
+                            mt-6
+                            inline-flex
+                            min-h-12
+                            items-center
+                            justify-center
+                            whitespace-nowrap
+                            border
+                            border-white
+                            px-6
+                            py-3
+                            font-interface
+                            text-sm
+                            font-medium
+                            text-white
+                            transition-colors
+                            duration-300
+                            hover:bg-white
+                            hover:text-field-green
+                            sm:px-8
+                          `,
+                          isActive
+                            ? "pointer-events-auto"
+                            : "pointer-events-none"
+                        )}
+                      >
+                        Explore {category.name}
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Interaction instruction */}
+
+        <p
+          className="
+            mt-5
+            font-interface
+            text-sm
+            text-field-muted
+          "
+        >
+          <span className="hidden lg:inline">
+            Hover over a sport to explore.
+          </span>
+
+          <span className="lg:hidden">
+            Tap a sport to explore.
+          </span>
+        </p>
+      </Container>
+    </section>
+  );
+}
+
+
+========================================
+FILE: next.config.ts
+========================================
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  output: "export",
+
+  trailingSlash: true,
+
+  images: {
+    unoptimized: true,
+
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+        pathname: "/**",
+      },
+    ],
+  },
+
+  experimental: {
+    agentFeedback: true,
+  },
+
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+};
+
+export default nextConfig;
+
+========== UNSPLASH REFERENCES ==========
+
+src\components\product\ProductCard.tsx:10:import { isUnsplashImage } from "@/data/unsplash";
+src\components\product\ProductCard.tsx:24:  const isRemoteImage = isUnsplashImage(image);
+src\components\shared\CampaignImage.tsx:11:  isUnsplashImage,
+src\components\shared\CampaignImage.tsx:12:  getUnsplashSrcSet,
+src\components\shared\CampaignImage.tsx:13:} from "@/data/unsplash";
+src\components\shared\CampaignImage.tsx:45:    isUnsplashImage(src);
+src\components\shared\CampaignImage.tsx:70:            srcSet={getUnsplashSrcSet(src)}
+src\data\home.ts:1:import { unsplash } from "@/data/unsplash";
+src\data\home.ts:81:      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+src\data\home.ts:93:      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+src\data\home.ts:105:      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+src\data\home.ts:117:      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+src\data\home.ts:129:      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+src\data\home.ts:141:      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+src\data\images.ts:1:import { unsplash } from "./unsplash";
+src\data\images.ts:9:    cricket: unsplash("photo-1531415074968-036ba1b575da", { width: 1400 }),
+src\data\images.ts:11:    football: unsplash(
+src\data\images.ts:16:    basketball: unsplash(
+src\data\images.ts:21:    tennis: unsplash(
+src\data\images.ts:26:    badminton: unsplash("photo-1626224583764-f87db24ac4ea", { width: 1400 }),
+src\data\images.ts:28:    fitness: unsplash(
+src\data\images.ts:33:    outdoor: unsplash(
+src\data\images.ts:40:    hiking: unsplash(
+src\data\images.ts:45:    camping: unsplash(
+src\data\images.ts:50:    mountains: unsplash(
+src\data\images.ts:55:    forest: unsplash(
+src\data\images.ts:62:    match: unsplash(
+src\data\images.ts:67:    training: unsplash(
+src\data\images.ts:72:    outdoor: unsplash(
+src\data\images.ts:79:    heritage: unsplash("photo-1531415074968-036ba1b575da", { width: 1600 }),
+src\data\images.ts:81:    performance: unsplash(
+src\data\images.ts:86:    expedition: unsplash(
+src\data\images.ts:93:    training: unsplash(
+src\data\images.ts:98:    outdoor: unsplash(
+src\data\unsplash.ts:1:interface UnsplashOptions {
+src\data\unsplash.ts:7:export function unsplash(
+src\data\unsplash.ts:13:  }: UnsplashOptions = {}
+src\data\unsplash.ts:26:  return `https://images.unsplash.com/${photoId}?${params.toString()}`;
+src\data\unsplash.ts:29:export function isUnsplashImage(src: string) {
+src\data\unsplash.ts:31:    "https://images.unsplash.com/"
+src\data\unsplash.ts:35:export function resizeUnsplashImage(
+src\data\unsplash.ts:39:  if (!isUnsplashImage(src)) {
+src\data\unsplash.ts:58:export function getUnsplashSrcSet(
+src\data\unsplash.ts:61:  if (!isUnsplashImage(src)) {
+src\data\unsplash.ts:79:        `${resizeUnsplashImage(src, width)} ${width}w`
+src\data\products\badminton.ts:1:import { unsplash } from "@/data/unsplash";
+src\data\products\badminton.ts:16:      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+src\data\products\badminton.ts:43:      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+src\data\products\badminton.ts:70:      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+src\data\products\badminton.ts:100:      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+src\data\products\basketball.ts:1:import { unsplash } from "@/data/unsplash";
+src\data\products\basketball.ts:16:      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+src\data\products\basketball.ts:44:      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+src\data\products\basketball.ts:74:      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+src\data\products\basketball.ts:104:      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+src\data\products\cricket.ts:1:import { unsplash } from "@/data/unsplash";
+src\data\products\cricket.ts:20:      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+src\data\products\cricket.ts:21:      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+src\data\products\cricket.ts:22:      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+src\data\products\cricket.ts:64:      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+src\data\products\cricket.ts:104:      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+src\data\products\cricket.ts:105:      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+src\data\products\cricket.ts:147:      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+src\data\products\fitness.ts:1:import { unsplash } from "@/data/unsplash";
+src\data\products\fitness.ts:16:      unsplash("photo-1534438327276-14e5300c3a48", { width: 1200 }),
+src\data\products\fitness.ts:45:      unsplash("photo-1534438327276-14e5300c3a48", { width: 1200 }),
+src\data\products\fitness.ts:74:      unsplash("photo-1534438327276-14e5300c3a48", { width: 1200 }),
+src\data\products\fitness.ts:101:      unsplash("photo-1534438327276-14e5300c3a48", { width: 1200 }),
+src\data\products\football.ts:1:import { unsplash } from "@/data/unsplash";
+src\data\products\football.ts:16:      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+src\data\products\football.ts:44:      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+src\data\products\football.ts:74:      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+src\data\products\football.ts:103:      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+src\data\products\outdoor.ts:1:import { unsplash } from "@/data/unsplash";
+src\data\products\outdoor.ts:16:      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+src\data\products\outdoor.ts:44:      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+src\data\products\outdoor.ts:74:      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+src\data\products\outdoor.ts:102:      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+src\data\products\tennis.ts:1:import { unsplash } from "@/data/unsplash";
+src\data\products\tennis.ts:16:      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+src\data\products\tennis.ts:45:      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+src\data\products\tennis.ts:73:      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+src\data\products\tennis.ts:100:      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+src\sections\home\FeaturedEquipment.tsx:26:import { isUnsplashImage } from "@/data/unsplash";
+src\sections\home\FeaturedEquipment.tsx:214:                isUnsplashImage(product.image);
+
+
+

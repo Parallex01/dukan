@@ -374,7 +374,7 @@ export default function WishlistPage() {
                   md:text-base
                 "
               >
-                Explore the FIELDWORK catalogue
+                Explore the GAMEON catalogue
                 and select the heart icon on
                 equipment you would like to
                 revisit.

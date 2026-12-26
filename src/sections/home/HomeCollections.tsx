@@ -39,7 +39,7 @@ export default function HomeCollections() {
               tracking-[-0.035em]
             "
           >
-            The FIELDWORK collections.
+            The GAMEON collections.
           </h2>
 
           <Link

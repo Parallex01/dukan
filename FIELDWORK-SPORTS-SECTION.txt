@@ -1,0 +1,3051 @@
+﻿FIELDWORK SPORTS SECTION SOURCE
+
+==================================================
+FILE: src/sections/home/SportsCategories.tsx
+==================================================
+"use client";
+
+import {
+  useRef,
+  useState,
+} from "react";
+
+import Link from "next/link";
+
+import {
+  RotateCcw,
+  Ruler,
+} from "lucide-react";
+
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+
+import Container from "@/components/ui/Container";
+import Button from "@/components/ui/Button";
+
+import SportDrawing from
+  "@/components/sports/SportDrawing";
+
+import {
+  sportsGrounds,
+  type SportId,
+} from "@/data/sports-grounds";
+
+import { cn } from "@/lib/utils";
+
+gsap.registerPlugin(useGSAP);
+
+export default function SportsCategories() {
+  const [selected, setSelected] =
+    useState<SportId>("cricket");
+
+  const [showGuides, setShowGuides] =
+    useState(true);
+
+  const [replayKey, setReplayKey] =
+    useState(0);
+
+  const rootRef =
+    useRef<HTMLElement>(null);
+
+  const active =
+    sportsGrounds.find(
+      (sport) => sport.id === selected
+    ) ?? sportsGrounds[0];
+
+  useGSAP(
+    () => {
+      const reducedMotion =
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+      if (reducedMotion) return;
+
+      gsap.fromTo(
+        "[data-sport-copy]",
+        {
+          y: 14,
+          clipPath: "inset(0 0 100% 0)",
+        },
+        {
+          y: 0,
+          clipPath: "inset(0 0 0% 0)",
+          duration: 0.55,
+          stagger: 0.07,
+          ease: "power3.out",
+        }
+      );
+    },
+    {
+      scope: rootRef,
+      dependencies: [selected],
+      revertOnUpdate: true,
+    }
+  );
+
+  function selectSport(id: SportId) {
+    setSelected(id);
+  }
+
+  return (
+    <section
+      ref={rootRef}
+      id="sports"
+      className="
+        bg-white
+        py-16
+        text-field-green
+        md:py-20
+        xl:py-24
+      "
+    >
+      <Container>
+        {/* Section heading */}
+
+        <div
+          className="
+            mb-9
+            flex
+            flex-col
+            justify-between
+            gap-5
+            md:flex-row
+            md:items-end
+          "
+        >
+          <div>
+            <h2
+              className="
+                font-display
+                text-[clamp(2.75rem,5vw,5.25rem)]
+                font-normal
+                leading-[1.06]
+                tracking-[-0.035em]
+              "
+            >
+              Find your field.
+            </h2>
+
+            <p
+              className="
+                mt-4
+                max-w-[520px]
+                text-[15px]
+                leading-[1.8]
+                text-field-muted
+              "
+            >
+              Explore the grounds, courts and
+              environments that define your
+              sporting pursuits.
+            </p>
+          </div>
+
+          <Link
+            href="/categories/"
+            className="
+              w-fit
+              shrink-0
+              border-b
+              border-field-green
+              pb-1
+              font-interface
+              text-[16px]
+              font-medium
+              transition-colors
+              hover:text-field-burgundy
+            "
+          >
+            Explore all sports
+          </Link>
+        </div>
+
+        {/* Interactive ground exhibition */}
+
+        <div
+          className="
+            overflow-hidden
+            text-white
+            transition-colors
+            duration-700
+            ease-luxury
+          "
+          style={{
+            backgroundColor: active.background,
+          }}
+        >
+          <div
+            className="
+              grid
+              min-w-0
+              lg:grid-cols-[260px_minmax(0,1fr)]
+              xl:grid-cols-[300px_minmax(0,1fr)]
+            "
+          >
+            {/* Sport selector */}
+
+            <div
+              className="
+                border-b
+                border-white/15
+                lg:border-b-0
+                lg:border-r
+              "
+            >
+              <div
+                className="
+                  hidden
+                  border-b
+                  border-white/15
+                  px-7
+                  py-6
+                  lg:block
+                "
+              >
+                <p
+                  className="
+                    font-interface
+                    text-sm
+                    text-white/55
+                  "
+                >
+                  Sporting disciplines
+                </p>
+              </div>
+
+              <div
+                role="group"
+                aria-label="Select a sporting discipline"
+                className="
+                  flex
+                  overflow-x-auto
+                  lg:block
+                  lg:overflow-visible
+                "
+              >
+                {sportsGrounds.map((sport) => {
+                  const isActive =
+                    selected === sport.id;
+
+                  return (
+                    <button
+                      key={sport.id}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() =>
+                        selectSport(sport.id)
+                      }
+                      onMouseEnter={() =>
+                        selectSport(sport.id)
+                      }
+                      className={cn(
+                        `
+                          group
+                          relative
+                          flex
+                          shrink-0
+                          items-center
+                          justify-between
+                          gap-3
+                          whitespace-nowrap
+                          px-5
+                          py-5
+                          text-left
+                          font-interface
+                          text-[16px]
+                          transition-colors
+                          duration-300
+                          lg:w-full
+                          lg:border-b
+                          lg:border-white/10
+                          lg:px-7
+                          lg:py-6
+                          lg:text-[18px]
+                        `,
+                        isActive
+                          ? "bg-white/[0.08] text-field-brass"
+                          : "text-white/65 hover:text-white"
+                      )}
+                    >
+                      {sport.name}
+
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          `
+                            hidden
+                            h-px
+                            w-7
+                            origin-left
+                            bg-field-brass
+                            transition-transform
+                            duration-300
+                            lg:block
+                          `,
+                          isActive
+                            ? "scale-x-100"
+                            : "scale-x-0"
+                        )}
+                      />
+
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          `
+                            absolute
+                            inset-x-0
+                            bottom-0
+                            h-px
+                            bg-field-brass
+                            lg:hidden
+                          `,
+                          isActive
+                            ? "opacity-100"
+                            : "opacity-0"
+                        )}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Ground drawing stage */}
+
+            <div
+              className="
+                relative
+                isolate
+                min-w-0
+                overflow-hidden
+              "
+              style={{
+                height:
+                  "clamp(320px, 55vw, 560px)",
+              }}
+            >
+              {/* Top drawing toolbar */}
+
+              <div
+                className="
+                  absolute
+                  inset-x-0
+                  top-0
+                  z-10
+                  flex
+                  items-center
+                  justify-between
+                  gap-3
+                  px-4
+                  py-4
+                  sm:px-6
+                  sm:py-5
+                "
+              >
+                <div>
+                  <p
+                    className="
+                      font-interface
+                      text-sm
+                      text-white/55
+                    "
+                  >
+                    FIELDWORK Ground Studies
+                  </p>
+
+                  <p
+                    className="
+                      mt-1
+                      font-interface
+                      text-base
+                      text-white
+                      sm:text-lg
+                    "
+                  >
+                    {active.drawingName}
+                  </p>
+                </div>
+
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    title="Toggle technical guides"
+                    aria-label="Toggle technical guides"
+                    aria-pressed={showGuides}
+                    onClick={() =>
+                      setShowGuides(
+                        (current) => !current
+                      )
+                    }
+                    className={cn(
+                      `
+                        flex
+                        size-10
+                        items-center
+                        justify-center
+                        border
+                        transition-colors
+                        sm:size-11
+                      `,
+                      showGuides
+                        ? "border-field-brass text-field-brass"
+                        : "border-white/20 text-white/60 hover:text-white"
+                    )}
+                  >
+                    <Ruler
+                      size={19}
+                      strokeWidth={1.5}
+                    />
+                  </button>
+
+                  <button
+                    type="button"
+                    title="Replay ground drawing"
+                    aria-label="Replay ground drawing"
+                    onClick={() =>
+                      setReplayKey(
+                        (current) => current + 1
+                      )
+                    }
+                    className="
+                      flex
+                      size-10
+                      items-center
+                      justify-center
+                      border
+                      border-white/20
+                      text-white
+                      transition-colors
+                      hover:border-field-brass
+                      hover:text-field-brass
+                      sm:size-11
+                    "
+                  >
+                    <RotateCcw
+                      size={18}
+                      strokeWidth={1.5}
+                    />
+                  </button>
+                </div>
+              </div>
+
+              {/* SVG viewport */}
+
+              <div
+                className="
+                  absolute
+                  inset-0
+                  flex
+                  items-center
+                  justify-center
+                  px-2
+                  pb-3
+                  pt-20
+                  sm:px-6
+                  sm:pb-5
+                  lg:px-8
+                "
+              >
+                <SportDrawing
+                  sport={active}
+                  showGuides={showGuides}
+                  replayKey={replayKey}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Dynamic equipment information */}
+
+          <div
+            className="
+              grid
+              items-center
+              gap-8
+              border-t
+              border-white/15
+              px-6
+              py-9
+              sm:px-9
+              lg:grid-cols-[1.15fr_0.85fr]
+              lg:gap-14
+              xl:px-12
+              xl:py-11
+            "
+          >
+            <div>
+              <h3
+                data-sport-copy
+                className="
+                  font-display
+                  text-[clamp(2.25rem,3.5vw,4rem)]
+                  font-normal
+                  leading-[1.08]
+                  tracking-[-0.025em]
+                "
+              >
+                {active.title}
+              </h3>
+
+              <p
+                data-sport-copy
+                className="
+                  mt-4
+                  max-w-[510px]
+                  text-[15px]
+                  leading-[1.85]
+                  text-white/70
+                "
+              >
+                {active.description}
+              </p>
+
+              <div
+                data-sport-copy
+                className="mt-6"
+              >
+                <Button
+                  href={active.href}
+                  variant="secondary"
+                  size="md"
+                >
+                  Explore {active.name}
+                </Button>
+              </div>
+            </div>
+
+            <div>
+              <p
+                className="
+                  mb-4
+                  font-interface
+                  text-sm
+                  text-white/50
+                "
+              >
+                Explore equipment
+              </p>
+
+              <div
+                className="
+                  grid
+                  grid-cols-2
+                  gap-x-6
+                "
+              >
+                {active.equipment.map(
+                  (equipment) => (
+                    <Link
+                      key={equipment}
+                      href={active.href}
+                      data-sport-copy
+                      className="
+                        border-b
+                        border-white/20
+                        py-4
+                        font-interface
+                        text-[15px]
+                        text-white/85
+                        transition-colors
+                        hover:text-field-brass
+                      "
+                    >
+                      {equipment}
+                    </Link>
+                  )
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+==================================================
+FILE: src/sections/home/HomePage.tsx
+==================================================
+import Hero from "./Hero";
+
+import SportsCategories from
+  "./SportsCategories";
+
+import FeaturedEquipment from
+  "./FeaturedEquipment";
+
+import OutdoorAdventure from
+  "./OutdoorAdventure";
+
+import ShopByActivity from
+  "./ShopByActivity";
+
+import BrandPhilosophy from
+  "./BrandPhilosophy";
+
+import HomeCollections from
+  "./HomeCollections";
+
+import HomeNewsletter from
+  "./HomeNewsletter";
+
+export default function HomePage() {
+  return (
+    <main
+      id="main-content"
+      className="
+        min-w-0
+        overflow-x-clip
+        bg-white
+      "
+    >
+      <Hero />
+
+      <SportsCategories />
+
+      <FeaturedEquipment />
+
+      <OutdoorAdventure />
+
+      <ShopByActivity />
+
+      <BrandPhilosophy />
+
+      <HomeCollections />
+
+      <HomeNewsletter />
+    </main>
+  );
+}
+
+==================================================
+FILE: src/components/sports/SportDrawing.tsx
+==================================================
+"use client";
+
+import { useId, useRef } from "react";
+
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+
+import type {
+  SportGround,
+} from "@/data/sports-grounds";
+
+gsap.registerPlugin(useGSAP);
+
+interface SportDrawingProps {
+  sport: SportGround;
+  showGuides?: boolean;
+  replayKey?: number;
+}
+
+export default function SportDrawing({
+  sport,
+  showGuides = true,
+  replayKey = 0,
+}: SportDrawingProps) {
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  const uid = useId();
+
+  const gridId = `${uid}-grid`;
+  const grassId = `${uid}-grass`;
+  const woodId = `${uid}-wood`;
+  const terrainId = `${uid}-terrain`;
+
+  useGSAP(
+    () => {
+      const svg = svgRef.current;
+
+      if (!svg) return;
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (reducedMotion) return;
+
+      const lines =
+        svg.querySelectorAll<SVGGeometryElement>(
+          "[data-draw]"
+        );
+
+      const timeline = gsap.timeline();
+
+      lines.forEach((line, index) => {
+        const length = line.getTotalLength();
+
+        if (!length) return;
+
+        gsap.set(line, {
+          strokeDasharray: length,
+          strokeDashoffset: length,
+        });
+
+        timeline.to(
+          line,
+          {
+            strokeDashoffset: 0,
+            duration: 0.75,
+            ease: "power2.inOut",
+
+            onComplete: () => {
+              gsap.set(line, {
+                clearProps:
+                  "strokeDasharray,strokeDashoffset",
+              });
+            },
+          },
+          index * 0.085
+        );
+      });
+
+      timeline.fromTo(
+        "[data-ground-label]",
+        {
+          y: 7,
+          clipPath: "inset(0 0 100% 0)",
+        },
+        {
+          y: 0,
+          clipPath: "inset(0 0 0% 0)",
+          duration: 0.45,
+          stagger: 0.06,
+        },
+        0.65
+      );
+    },
+    {
+      scope: svgRef,
+      dependencies: [
+        sport.id,
+        replayKey,
+        showGuides,
+      ],
+      revertOnUpdate: true,
+    }
+  );
+
+  return (
+    <svg
+      ref={svgRef}
+      viewBox="0 0 900 600"
+      preserveAspectRatio="xMidYMid meet"
+      className="block h-full w-full"
+      role="img"
+      aria-label={`${sport.drawingName}, illustrative plan view`}
+    >
+      <defs>
+        {/* Technical grid */}
+
+        <pattern
+          id={gridId}
+          width="30"
+          height="30"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M30 0H0V30"
+            stroke="#FFFFFF"
+            strokeOpacity=".055"
+            strokeWidth="1"
+            fill="none"
+          />
+        </pattern>
+
+        {/* Grass mowing stripes */}
+
+        <pattern
+          id={grassId}
+          width="100"
+          height="100"
+          patternUnits="userSpaceOnUse"
+        >
+          <rect
+            width="50"
+            height="100"
+            fill="#FFFFFF"
+            opacity=".035"
+          />
+
+          <rect
+            x="50"
+            width="50"
+            height="100"
+            fill="#000000"
+            opacity=".045"
+          />
+        </pattern>
+
+        {/* Basketball hardwood */}
+
+        <pattern
+          id={woodId}
+          width="120"
+          height="24"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="
+              M0 0H120
+              M0 12H120
+              M0 0V12
+              M60 12V24
+            "
+            stroke="#38271A"
+            strokeWidth=".65"
+            opacity=".25"
+            fill="none"
+          />
+
+          <path
+            d="
+              M8 4H100
+              M30 8H115
+              M4 16H50
+              M65 20H115
+            "
+            stroke="#E9CBA2"
+            strokeWidth=".5"
+            opacity=".2"
+            fill="none"
+          />
+        </pattern>
+
+        {/* Terrain pattern */}
+
+        <pattern
+          id={terrainId}
+          width="18"
+          height="18"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M2 8L5 5M12 15L15 12"
+            stroke="#D6C39E"
+            strokeWidth=".5"
+            opacity=".18"
+          />
+        </pattern>
+      </defs>
+
+      <rect
+        width="900"
+        height="600"
+        fill={`url(#${gridId})`}
+      />
+
+      {/* Construction reference axes */}
+
+      {showGuides && (
+        <g
+          stroke="#B49A70"
+          strokeWidth=".8"
+          strokeDasharray="6 8"
+          opacity=".35"
+          fill="none"
+        >
+          <path d="M450 30V570" />
+          <path d="M35 300H865" />
+        </g>
+      )}
+
+      <g
+        key={sport.id}
+        fill="none"
+        stroke={sport.lineColor}
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        {/* =================================
+            CRICKET GROUND
+        ================================= */}
+
+        {sport.id === "cricket" && (
+          <>
+            <ellipse
+              cx="450"
+              cy="290"
+              rx="350"
+              ry="225"
+              fill={sport.surface}
+              stroke="none"
+            />
+
+            <ellipse
+              cx="450"
+              cy="290"
+              rx="350"
+              ry="225"
+              fill={`url(#${grassId})`}
+              stroke="none"
+            />
+
+            {/* Boundary rope */}
+
+            <ellipse
+              data-draw
+              cx="450"
+              cy="290"
+              rx="350"
+              ry="225"
+            />
+
+            <ellipse
+              cx="450"
+              cy="290"
+              rx="340"
+              ry="215"
+              strokeDasharray="3 7"
+              opacity=".45"
+              strokeWidth="1"
+            />
+
+            {/* Inner fielding area */}
+
+            <rect
+              x="225"
+              y="145"
+              width="450"
+              height="290"
+              rx="145"
+              strokeDasharray="5 8"
+              strokeWidth="1.6"
+              opacity=".8"
+            />
+
+            {/* Central pitch */}
+
+            <rect
+              x="350"
+              y="263"
+              width="200"
+              height="54"
+              fill="#B8A27A"
+              stroke="none"
+            />
+
+            <rect
+              data-draw
+              x="350"
+              y="263"
+              width="200"
+              height="54"
+              stroke="#E0D0AC"
+              strokeWidth="1.3"
+            />
+
+            {/* Pitch surface texture */}
+
+            {Array.from(
+              { length: 18 },
+              (_, index) => (
+                <path
+                  key={index}
+                  d={`
+                    M355 ${266 + index * 2.8}
+                    H545
+                  `}
+                  stroke="#665D40"
+                  strokeWidth=".6"
+                  opacity=".18"
+                />
+              )
+            )}
+
+            {/* Creases */}
+
+            <g stroke="#FFFFFF" strokeWidth="1.8">
+              <path
+                data-draw
+                d="
+                  M370 250V330
+                  M530 250V330
+                "
+              />
+
+              <path
+                data-draw
+                d="
+                  M350 270H390
+                  M350 310H390
+                  M510 270H550
+                  M510 310H550
+                "
+              />
+
+              <path
+                data-draw
+                d="M357 270V310M543 270V310"
+              />
+            </g>
+
+            {/* Stumps */}
+
+            {[281, 290, 299].map((y) => (
+              <g key={y}>
+                <circle
+                  cx="357"
+                  cy={y}
+                  r="2.4"
+                  fill="#EADFC8"
+                  stroke="none"
+                />
+
+                <circle
+                  cx="543"
+                  cy={y}
+                  r="2.4"
+                  fill="#EADFC8"
+                  stroke="none"
+                />
+              </g>
+            ))}
+
+            {showGuides && (
+              <g strokeWidth="1">
+                <path
+                  data-draw
+                  d="M550 263L640 190H755"
+                />
+
+                <text
+                  data-ground-label
+                  x="755"
+                  y="178"
+                  textAnchor="end"
+                  fill={sport.lineColor}
+                  stroke="none"
+                  fontSize="13"
+                >
+                  CENTRAL PITCH
+                </text>
+
+                <path
+                  data-draw
+                  d="M170 155L100 90H45"
+                />
+
+                <text
+                  data-ground-label
+                  x="45"
+                  y="78"
+                  fill={sport.lineColor}
+                  stroke="none"
+                  fontSize="13"
+                >
+                  BOUNDARY
+                </text>
+              </g>
+            )}
+          </>
+        )}
+
+        {/* =================================
+            FOOTBALL PITCH
+        ================================= */}
+
+        {sport.id === "football" && (
+          <>
+            <rect
+              x="100"
+              y="90"
+              width="700"
+              height="400"
+              fill={sport.surface}
+              stroke="none"
+            />
+
+            <rect
+              x="100"
+              y="90"
+              width="700"
+              height="400"
+              fill={`url(#${grassId})`}
+              stroke="none"
+            />
+
+            <rect
+              data-draw
+              x="100"
+              y="90"
+              width="700"
+              height="400"
+            />
+
+            {/* Halfway line */}
+
+            <path
+              data-draw
+              d="M450 90V490"
+            />
+
+            <circle
+              data-draw
+              cx="450"
+              cy="290"
+              r="60"
+            />
+
+            <circle
+              cx="450"
+              cy="290"
+              r="3"
+              fill={sport.lineColor}
+              stroke="none"
+            />
+
+            {/* Penalty areas */}
+
+            <path
+              data-draw
+              d="
+                M100 175H215V405H100
+                M800 175H685V405H800
+              "
+            />
+
+            {/* Goal areas */}
+
+            <path
+              data-draw
+              d="
+                M100 240H140V340H100
+                M800 240H760V340H800
+              "
+            />
+
+            {/* Penalty arcs */}
+
+            <path
+              data-draw
+              d="
+                M215 245
+                A60 60 0 0 1 215 335
+
+                M685 245
+                A60 60 0 0 0 685 335
+              "
+            />
+
+            <circle
+              cx="178"
+              cy="290"
+              r="3"
+              fill={sport.lineColor}
+              stroke="none"
+            />
+
+            <circle
+              cx="722"
+              cy="290"
+              r="3"
+              fill={sport.lineColor}
+              stroke="none"
+            />
+
+            {/* Goals */}
+
+            <path
+              data-draw
+              d="
+                M100 264H75V316H100
+                M800 264H825V316H800
+              "
+            />
+
+            {/* Goal nets */}
+
+            <g
+              strokeWidth=".7"
+              opacity=".45"
+            >
+              {[270, 280, 290, 300, 310].map(
+                (y) => (
+                  <path
+                    key={y}
+                    d={`M75 ${y}H100M800 ${y}H825`}
+                  />
+                )
+              )}
+
+              <path
+                d="
+                  M82 264V316
+                  M91 264V316
+                  M808 264V316
+                  M817 264V316
+                "
+              />
+            </g>
+
+            {/* Corner arcs */}
+
+            <path
+              data-draw
+              d="
+                M100 103A13 13 0 0 0 113 90
+                M787 90A13 13 0 0 0 800 103
+                M100 477A13 13 0 0 1 113 490
+                M787 490A13 13 0 0 1 800 477
+              "
+            />
+          </>
+        )}
+
+        {/* =================================
+            BASKETBALL COURT
+        ================================= */}
+
+        {sport.id === "basketball" && (
+          <>
+            <rect
+              x="100"
+              y="100"
+              width="700"
+              height="380"
+              fill={sport.surface}
+              stroke="none"
+            />
+
+            <rect
+              x="100"
+              y="100"
+              width="700"
+              height="380"
+              fill={`url(#${woodId})`}
+              stroke="none"
+            />
+
+            <rect
+              data-draw
+              x="100"
+              y="100"
+              width="700"
+              height="380"
+            />
+
+            <path
+              data-draw
+              d="M450 100V480"
+            />
+
+            <circle
+              data-draw
+              cx="450"
+              cy="290"
+              r="48"
+            />
+
+            {/* Painted key areas */}
+
+            <rect
+              x="100"
+              y="230"
+              width="145"
+              height="120"
+              fill="#563B28"
+              fillOpacity=".5"
+              stroke="none"
+            />
+
+            <rect
+              x="655"
+              y="230"
+              width="145"
+              height="120"
+              fill="#563B28"
+              fillOpacity=".5"
+              stroke="none"
+            />
+
+            <path
+              data-draw
+              d="
+                M100 230H245V350H100
+                M800 230H655V350H800
+              "
+            />
+
+            {/* Free throw circles */}
+
+            <circle
+              data-draw
+              cx="245"
+              cy="290"
+              r="45"
+            />
+
+            <circle
+              data-draw
+              cx="655"
+              cy="290"
+              r="45"
+            />
+
+            {/* Three-point lines */}
+
+            <path
+              data-draw
+              d="
+                M100 130H170
+                A175 175 0 0 1 170 450
+                H100
+
+                M800 130H730
+                A175 175 0 0 0 730 450
+                H800
+              "
+            />
+
+            {/* Backboards */}
+
+            <path
+              data-draw
+              d="
+                M125 270V310
+                M775 270V310
+              "
+              strokeWidth="3"
+            />
+
+            {/* Hoops */}
+
+            <circle
+              data-draw
+              cx="138"
+              cy="290"
+              r="9"
+              stroke="#E4A16B"
+              strokeWidth="3"
+            />
+
+            <circle
+              data-draw
+              cx="762"
+              cy="290"
+              r="9"
+              stroke="#E4A16B"
+              strokeWidth="3"
+            />
+
+            {/* Restricted areas */}
+
+            <path
+              data-draw
+              d="
+                M138 258
+                A32 32 0 0 1 138 322
+
+                M762 258
+                A32 32 0 0 0 762 322
+              "
+            />
+          </>
+        )}
+
+        {/* =================================
+            TENNIS COURT
+        ================================= */}
+
+        {sport.id === "tennis" && (
+          <>
+            <rect
+              x="75"
+              y="75"
+              width="750"
+              height="430"
+              fill="#243D32"
+              stroke="none"
+            />
+
+            <rect
+              x="140"
+              y="145"
+              width="620"
+              height="290"
+              fill={sport.surface}
+              stroke="none"
+            />
+
+            <rect
+              data-draw
+              x="140"
+              y="145"
+              width="620"
+              height="290"
+            />
+
+            {/* Singles sidelines */}
+
+            <path
+              data-draw
+              d="
+                M140 180H760
+                M140 400H760
+              "
+            />
+
+            {/* Service lines */}
+
+            <path
+              data-draw
+              d="
+                M285 180V400
+                M615 180V400
+                M285 290H615
+              "
+            />
+
+            {/* Baseline centre marks */}
+
+            <path
+              data-draw
+              d="
+                M140 290H153
+                M747 290H760
+              "
+            />
+
+            {/* Net */}
+
+            <rect
+              x="445"
+              y="125"
+              width="10"
+              height="330"
+              fill="#D6D8CE"
+              fillOpacity=".15"
+              stroke="none"
+            />
+
+            <path
+              data-draw
+              d="M450 125V455"
+              strokeWidth="3"
+            />
+
+            {Array.from(
+              { length: 32 },
+              (_, index) => (
+                <path
+                  key={index}
+                  d={`
+                    M445 ${130 + index * 10}
+                    H455
+                  `}
+                  strokeWidth=".7"
+                  opacity=".6"
+                />
+              )
+            )}
+
+            <circle
+              cx="450"
+              cy="125"
+              r="5"
+              fill="#D6D8CE"
+              stroke="none"
+            />
+
+            <circle
+              cx="450"
+              cy="455"
+              r="5"
+              fill="#D6D8CE"
+              stroke="none"
+            />
+          </>
+        )}
+
+        {/* =================================
+            BADMINTON COURT
+        ================================= */}
+
+        {sport.id === "badminton" && (
+          <>
+            <rect
+              x="80"
+              y="85"
+              width="740"
+              height="410"
+              fill="#223D46"
+              stroke="none"
+            />
+
+            <rect
+              x="140"
+              y="145"
+              width="620"
+              height="290"
+              fill={sport.surface}
+              stroke="none"
+            />
+
+            <rect
+              data-draw
+              x="140"
+              y="145"
+              width="620"
+              height="290"
+            />
+
+            {/* Singles sidelines */}
+
+            <path
+              data-draw
+              d="
+                M140 167H760
+                M140 413H760
+              "
+            />
+
+            {/* Long service lines */}
+
+            <path
+              data-draw
+              d="
+                M177 145V435
+                M723 145V435
+              "
+            />
+
+            {/* Short service lines */}
+
+            <path
+              data-draw
+              d="
+                M358 145V435
+                M542 145V435
+              "
+            />
+
+            {/* Centre service lines */}
+
+            <path
+              data-draw
+              d="
+                M140 290H358
+                M542 290H760
+              "
+            />
+
+            {/* Net */}
+
+            <path
+              data-draw
+              d="M450 125V455"
+              strokeWidth="3"
+            />
+
+            {Array.from(
+              { length: 33 },
+              (_, index) => (
+                <path
+                  key={index}
+                  d={`
+                    M446 ${130 + index * 10}
+                    H454
+                  `}
+                  strokeWidth=".7"
+                  opacity=".6"
+                />
+              )
+            )}
+
+            <circle
+              cx="450"
+              cy="125"
+              r="5"
+              fill={sport.lineColor}
+              stroke="none"
+            />
+
+            <circle
+              cx="450"
+              cy="455"
+              r="5"
+              fill={sport.lineColor}
+              stroke="none"
+            />
+          </>
+        )}
+
+        {/* =================================
+            FITNESS TRAINING FACILITY
+        ================================= */}
+
+        {sport.id === "fitness" && (
+          <>
+            <rect
+              x="95"
+              y="85"
+              width="710"
+              height="410"
+              fill={sport.surface}
+              stroke="none"
+            />
+
+            <rect
+              data-draw
+              x="95"
+              y="85"
+              width="710"
+              height="410"
+            />
+
+            {/* Strength training area */}
+
+            <rect
+              data-draw
+              x="115"
+              y="105"
+              width="210"
+              height="215"
+            />
+
+            {[155, 215, 275].map((y) => (
+              <g key={y}>
+                <path
+                  data-draw
+                  d={`
+                    M145 ${y}H295
+                    M155 ${y - 15}V${y + 15}
+                    M165 ${y - 20}V${y + 20}
+                    M275 ${y - 20}V${y + 20}
+                    M285 ${y - 15}V${y + 15}
+                  `}
+                  strokeWidth="3"
+                />
+              </g>
+            ))}
+
+            {/* Conditioning area */}
+
+            <rect
+              data-draw
+              x="345"
+              y="105"
+              width="210"
+              height="215"
+            />
+
+            {[365, 435, 505].map((x) => (
+              <g key={x}>
+                <rect
+                  data-draw
+                  x={x}
+                  y="135"
+                  width="35"
+                  height="135"
+                  rx="4"
+                />
+
+                <path
+                  data-draw
+                  d={`
+                    M${x + 5} 145
+                    H${x + 30}
+                    V245
+                    H${x + 5}
+                    Z
+                  `}
+                  strokeWidth="1"
+                />
+              </g>
+            ))}
+
+            {/* Mobility area */}
+
+            <rect
+              data-draw
+              x="575"
+              y="105"
+              width="210"
+              height="215"
+            />
+
+            {[595, 655, 715].map((x) => (
+              <rect
+                data-draw
+                key={x}
+                x={x}
+                y="140"
+                width="45"
+                height="130"
+                rx="5"
+                fill="#FFFFFF"
+                fillOpacity=".035"
+              />
+            ))}
+
+            {/* Training lanes */}
+
+            <rect
+              data-draw
+              x="115"
+              y="340"
+              width="670"
+              height="135"
+            />
+
+            <path
+              data-draw
+              d="
+                M115 385H785
+                M115 430H785
+              "
+            />
+
+            {Array.from(
+              { length: 14 },
+              (_, index) => (
+                <path
+                  key={index}
+                  d={`
+                    M${140 + index * 46} 340
+                    V475
+                  `}
+                  strokeWidth=".8"
+                  opacity=".3"
+                />
+              )
+            )}
+
+            <g
+              fill={sport.lineColor}
+              stroke="none"
+              fontSize="12"
+              textAnchor="middle"
+            >
+              <text
+                data-ground-label
+                x="220"
+                y="305"
+              >
+                STRENGTH
+              </text>
+
+              <text
+                data-ground-label
+                x="450"
+                y="305"
+              >
+                CONDITIONING
+              </text>
+
+              <text
+                data-ground-label
+                x="680"
+                y="305"
+              >
+                MOBILITY
+              </text>
+            </g>
+          </>
+        )}
+
+        {/* =================================
+            OUTDOOR TOPOGRAPHIC TERRAIN
+        ================================= */}
+
+        {sport.id === "outdoor" && (
+          <>
+            <rect
+              x="85"
+              y="65"
+              width="730"
+              height="450"
+              fill={sport.surface}
+              stroke="none"
+            />
+
+            <rect
+              x="85"
+              y="65"
+              width="730"
+              height="450"
+              fill={`url(#${terrainId})`}
+              stroke="none"
+            />
+
+            <rect
+              data-draw
+              x="85"
+              y="65"
+              width="730"
+              height="450"
+              strokeWidth="1"
+            />
+
+            {/* Procedural contour geometry */}
+
+            {Array.from(
+              { length: 12 },
+              (_, index) => {
+                const rx = 320 - index * 23;
+                const ry = 190 - index * 13;
+
+                const points = Array.from(
+                  { length: 100 },
+                  (_, point) => {
+                    const angle =
+                      (point / 100) *
+                      Math.PI *
+                      2;
+
+                    const variation =
+                      1 +
+                      Math.sin(angle * 3) * 0.08 +
+                      Math.cos(angle * 5) * 0.045;
+
+                    const x =
+                      450 +
+                      Math.cos(angle) *
+                        rx *
+                        variation;
+
+                    const y =
+                      285 +
+                      Math.sin(angle) *
+                        ry *
+                        variation;
+
+                    return `${point === 0 ? "M" : "L"}
+                      ${x.toFixed(2)}
+                      ${y.toFixed(2)}
+                    `;
+                  }
+                ).join(" ");
+
+                return (
+                  <path
+                    data-draw
+                    key={index}
+                    d={`${points}Z`}
+                    strokeWidth={
+                      index % 3 === 0
+                        ? 1.6
+                        : 0.8
+                    }
+                    opacity={
+                      index % 3 === 0
+                        ? 0.9
+                        : 0.55
+                    }
+                  />
+                );
+              }
+            )}
+
+            {/* Expedition route */}
+
+            <path
+              data-draw
+              d="
+                M150 450
+                L240 390
+                L215 325
+                L345 350
+                L400 265
+                L510 300
+                L575 195
+                L660 125
+              "
+              stroke="#FFFFFF"
+              strokeWidth="3"
+              strokeDasharray="8 7"
+            />
+
+            {/* Campsite */}
+
+            <g
+              transform="translate(345 350)"
+              stroke="#E5D5B4"
+            >
+              <path
+                data-draw
+                d="M-17 12L0 -18L17 12Z"
+                fill={sport.background}
+              />
+
+              <path d="M0 -18V12" />
+            </g>
+
+            {/* Summit marker */}
+
+            <g transform="translate(660 125)">
+              <path
+                data-draw
+                d="M0 0V-30L22 -22L0 -14"
+                stroke="#FFFFFF"
+              />
+
+              <circle
+                r="5"
+                fill="#D6C39E"
+                stroke="none"
+              />
+            </g>
+
+            <g
+              fill={sport.lineColor}
+              stroke="none"
+              fontSize="12"
+            >
+              <text
+                data-ground-label
+                x="120"
+                y="475"
+              >
+                TRAILHEAD
+              </text>
+
+              <text
+                data-ground-label
+                x="365"
+                y="380"
+              >
+                BASE CAMP
+              </text>
+
+              <text
+                data-ground-label
+                x="685"
+                y="120"
+              >
+                SUMMIT
+              </text>
+            </g>
+          </>
+        )}
+      </g>
+
+      {/* Shared technical measurements */}
+
+      {showGuides && (
+        <g
+          stroke="#B49A70"
+          strokeWidth=".9"
+          fill="none"
+          fontFamily="IBM Plex Mono, monospace"
+        >
+          <path
+            data-draw
+            d="
+              M100 530V555
+              M800 530V555
+              M100 545H800
+              M94 551L106 539
+              M794 551L806 539
+            "
+          />
+
+          <text
+            data-ground-label
+            x="450"
+            y="570"
+            textAnchor="middle"
+            fontSize="12"
+            letterSpacing="2"
+            fill="#C7AF86"
+            stroke="none"
+          >
+            {sport.drawingName.toUpperCase()}
+          </text>
+
+          <text
+            x="35"
+            y="35"
+            fontSize="10"
+            fill="#B49A70"
+            stroke="none"
+          >
+            PLAN VIEW
+          </text>
+
+          <text
+            x="865"
+            y="35"
+            textAnchor="end"
+            fontSize="10"
+            fill="#B49A70"
+            stroke="none"
+          >
+            NOT TO SCALE
+          </text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+==================================================
+FILE: src/components/shared/CampaignImage.tsx
+==================================================
+"use client";
+
+/* eslint-disable @next/next/no-img-element */
+
+import { useState } from "react";
+import Image from "next/image";
+
+import { cn } from "@/lib/utils";
+
+import {
+  isUnsplashImage,
+  getUnsplashSrcSet,
+} from "@/data/unsplash";
+
+interface CampaignImageProps {
+  src: string;
+  alt: string;
+  className?: string;
+  imageClassName?: string;
+  background?: string;
+  sizes?: string;
+  priority?: boolean;
+  fit?: "cover" | "contain";
+  placeholderLabel?: string;
+}
+
+export default function CampaignImage({
+  src,
+  alt,
+  className,
+  imageClassName,
+  background = "#E9ECE8",
+  sizes = "100vw",
+  priority = false,
+  fit = "cover",
+  placeholderLabel,
+}: CampaignImageProps) {
+  const [failedSource, setFailedSource] =
+    useState<string | null>(null);
+
+  const failed =
+    !src || failedSource === src;
+
+  const remote =
+    isUnsplashImage(src);
+
+  const imageStyles = cn(
+    fit === "cover"
+      ? "object-cover"
+      : "object-contain",
+
+    imageClassName
+  );
+
+  return (
+    <div
+      className={cn(
+        "relative isolate overflow-hidden",
+        className
+      )}
+      style={{
+        backgroundColor: background,
+      }}
+    >
+      {!failed ? (
+        remote ? (
+          <img
+            key={src}
+            src={src}
+            srcSet={getUnsplashSrcSet(src)}
+            sizes={sizes}
+            alt={alt}
+            loading={
+              priority ? "eager" : "lazy"
+            }
+            fetchPriority={
+              priority ? "high" : "auto"
+            }
+            decoding="async"
+            draggable={false}
+            onError={() =>
+              setFailedSource(src)
+            }
+            className={cn(
+              "absolute inset-0 h-full w-full",
+              imageStyles
+            )}
+          />
+        ) : (
+          <Image
+            key={src}
+            src={src}
+            alt={alt}
+            fill
+            priority={priority}
+            sizes={sizes}
+            unoptimized
+            draggable={false}
+            onError={() =>
+              setFailedSource(src)
+            }
+            className={imageStyles}
+          />
+        )
+      ) : (
+        <div
+          aria-hidden="true"
+          className="
+            absolute
+            inset-0
+            flex
+            items-center
+            justify-center
+            p-8
+          "
+        >
+          <span
+            className="
+              max-w-[220px]
+              text-center
+              font-interface
+              text-sm
+              tracking-[0.08em]
+              text-current
+              opacity-35
+            "
+          >
+            {placeholderLabel ?? alt}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+==================================================
+FILE: src/data/home.ts
+==================================================
+import { unsplash } from "@/data/unsplash";
+import { images } from "./images";
+
+export const homeImages = {
+  hero: images.hero.home,
+
+  outdoor: images.outdoor.hiking,
+
+  craftsmanship:
+    images.engineering.cricketBall.complete,
+
+  categories: {
+    cricket: images.categories.cricket,
+    football: images.categories.football,
+    tennis: images.categories.tennis,
+    basketball: images.categories.basketball,
+    badminton: images.categories.badminton,
+    fitness: images.categories.fitness,
+    outdoor: images.categories.outdoor,
+  },
+
+  activities: {
+    match: images.activities.match,
+    training: images.activities.training,
+    outdoor: images.activities.outdoor,
+  },
+
+  collections: {
+    heritage: images.collections.heritage,
+    performance: images.collections.performance,
+    expedition: images.collections.expedition,
+  },
+};
+
+export const homeCategories = [
+  {
+    id: "cricket",
+    name: "Cricket",
+    description: "For every innings.",
+    image: homeImages.categories.cricket,
+    href: "/categories/cricket/",
+    background: "#243B2E",
+  },
+
+  {
+    id: "football",
+    name: "Football",
+    description: "For the beautiful game.",
+    image: homeImages.categories.football,
+    href: "/categories/football/",
+    background: "#424A3D",
+  },
+
+  {
+    id: "tennis",
+    name: "Tennis",
+    description: "Find your rhythm.",
+    image: homeImages.categories.tennis,
+    href: "/categories/tennis/",
+    background: "#78604C",
+  },
+
+  {
+    id: "outdoor",
+    name: "Outdoor",
+    description: "Go beyond the familiar.",
+    image: homeImages.categories.outdoor,
+    href: "/categories/outdoor-adventure/",
+    background: "#35443B",
+  },
+];
+
+export const featuredEquipment = [
+  {
+    id: "heritage-willow-bat",
+    name: "Heritage Willow Bat",
+    category: "Cricket",
+    description: "English willow cricket bat",
+    price: 8499,
+    image:
+      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+    href:
+      "/shop/?category=cricket&search=bat",
+  },
+
+  {
+    id: "court-performance-racket",
+    name: "Court Performance Racket",
+    category: "Tennis",
+    description: "Graphite tennis racket",
+    price: 6499,
+    image:
+      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+    href:
+      "/shop/?category=tennis&search=racket",
+  },
+
+  {
+    id: "match-football",
+    name: "Match Football",
+    category: "Football",
+    description: "Panelled match football",
+    price: 2499,
+    image:
+      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+    href:
+      "/shop/?category=football&search=football",
+  },
+
+  {
+    id: "expedition-backpack",
+    name: "Expedition Backpack",
+    category: "Outdoor",
+    description: "Outdoor equipment backpack",
+    price: 4999,
+    image:
+      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+    href:
+      "/shop/?category=outdoor-adventure&search=backpack",
+  },
+
+  {
+    id: "precision-badminton-racket",
+    name: "Precision Badminton Racket",
+    category: "Badminton",
+    description: "Lightweight badminton racket",
+    price: 3299,
+    image:
+      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+    href:
+      "/shop/?category=badminton&search=racket",
+  },
+
+  {
+    id: "training-basketball",
+    name: "Training Basketball",
+    category: "Basketball",
+    description: "Textured training basketball",
+    price: 1899,
+    image:
+      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+    href:
+      "/shop/?category=basketball&search=basketball",
+  },
+];
+
+export const homeActivities = [
+  {
+    id: "match",
+    title: "The match day",
+    description:
+      "Prepare for competition with equipment suited to your sporting discipline.",
+
+    image: homeImages.activities.match,
+
+    background: "#253B2C",
+    href: "/categories/",
+    linkLabel: "Explore match equipment",
+
+    disciplines: [
+      "Cricket",
+      "Football",
+      "Tennis",
+      "Basketball",
+    ],
+  },
+
+  {
+    id: "training",
+    title: "The training ground",
+    description:
+      "Build consistency into your routine with equipment for practice, conditioning and everyday training.",
+
+    image: homeImages.activities.training,
+
+    background: "#41443F",
+    href: "/categories/fitness/",
+    linkLabel: "Explore training equipment",
+
+    disciplines: [
+      "Fitness",
+      "Conditioning",
+      "Practice",
+      "Mobility",
+    ],
+  },
+
+  {
+    id: "outdoor",
+    title: "The weekend outdoors",
+    description:
+      "Leave the familiar behind and discover equipment for trails, campsites and outdoor adventures.",
+
+    image: homeImages.activities.outdoor,
+
+    background: "#344A3A",
+    href: "/categories/outdoor-adventure/",
+    linkLabel: "Explore outdoor equipment",
+
+    disciplines: [
+      "Hiking",
+      "Camping",
+      "Exploration",
+      "Travel",
+    ],
+  },
+];
+
+export const homeCollections = [
+  {
+    id: "heritage",
+    name: "The Heritage Collection",
+    description:
+      "Traditional sporting disciplines and enduring equipment design.",
+
+    image: homeImages.collections.heritage,
+
+    background: "#501C29",
+    href: "/collections/heritage/",
+  },
+
+  {
+    id: "performance",
+    name: "The Performance Collection",
+    description:
+      "Equipment for practice, competition and progression.",
+
+    image: homeImages.collections.performance,
+
+    background: "#292E2A",
+    href: "/collections/performance/",
+  },
+
+  {
+    id: "expedition",
+    name: "The Expedition Collection",
+    description:
+      "For journeys beyond the playing field.",
+
+    image: homeImages.collections.expedition,
+
+    background: "#142820",
+    href: "/collections/expedition/",
+  },
+];
+
+==================================================
+FILE: src/data/categories.ts
+==================================================
+import { images } from "./images";
+
+export const categories = [
+  {
+    slug: "cricket",
+    name: "Cricket",
+    description:
+      "From the practice nets to the crease.",
+    image: images.categories.cricket,
+    color: "#142820",
+    imageReady: Boolean(
+      images.categories.cricket
+    ),
+  },
+
+  {
+    slug: "football",
+    name: "Football",
+    description:
+      "Equipment for every minute on the pitch.",
+    image: images.categories.football,
+    color: "#294638",
+    imageReady: Boolean(
+      images.categories.football
+    ),
+  },
+
+  {
+    slug: "tennis",
+    name: "Tennis",
+    description:
+      "Precision from baseline to net.",
+    image: images.categories.tennis,
+    color: "#501C29",
+    imageReady: Boolean(
+      images.categories.tennis
+    ),
+  },
+
+  {
+    slug: "basketball",
+    name: "Basketball",
+    description:
+      "Equipment for every possession.",
+    image: images.categories.basketball,
+    color: "#49352A",
+    imageReady: Boolean(
+      images.categories.basketball
+    ),
+  },
+
+  {
+    slug: "badminton",
+    name: "Badminton",
+    description:
+      "Speed, movement and control.",
+    image: images.categories.badminton,
+    color: "#283D43",
+    imageReady: Boolean(
+      images.categories.badminton
+    ),
+  },
+
+  {
+    slug: "fitness",
+    name: "Fitness",
+    description:
+      "Equipment for your everyday training.",
+    image: images.categories.fitness,
+    color: "#252725",
+    imageReady: Boolean(
+      images.categories.fitness
+    ),
+  },
+
+  {
+    slug: "outdoor-adventure",
+    name: "Outdoor Adventure",
+    description:
+      "For the journeys beyond the familiar.",
+    image: images.categories.outdoor,
+    color: "#354637",
+    imageReady: Boolean(
+      images.categories.outdoor
+    ),
+  },
+] as const;
+
+export type Category =
+  (typeof categories)[number];
+
+export function getCategoryBySlug(
+  slug: string
+) {
+  return categories.find(
+    (category) => category.slug === slug
+  );
+}
+
+==================================================
+FILE: src/data/images.ts
+==================================================
+import { unsplash } from "./unsplash";
+
+export const images = {
+  hero: {
+    home: "/images/hero/heritage-hero.png",
+  },
+
+  categories: {
+    cricket: unsplash("photo-1531415074968-036ba1b575da", { width: 1400 }),
+
+    football: unsplash(
+      "photo-1517466787929-bc90951d0974",
+      { width: 1200, height: 900 }
+    ),
+
+    basketball: unsplash(
+      "photo-1546519638-68e109498ffc",
+      { width: 1400 }
+    ),
+
+    tennis: unsplash(
+      "photo-1595435934249-5df7ed86e1c0",
+      { width: 1400 }
+    ),
+
+    badminton: unsplash("photo-1626224583764-f87db24ac4ea", { width: 1400 }),
+
+    fitness: unsplash(
+      "photo-1534438327276-14e5300c3a48",
+      { width: 1400 }
+    ),
+
+    outdoor: unsplash(
+      "photo-1551632811-561732d1e306",
+      { width: 1600 }
+    ),
+  },
+
+  outdoor: {
+    hiking: unsplash(
+      "photo-1551632811-561732d1e306",
+      { width: 1800 }
+    ),
+
+    camping: unsplash(
+      "photo-1478131143081-80f7f84ca84d",
+      { width: 1400 }
+    ),
+
+    mountains: unsplash(
+      "photo-1464822759023-fed622ff2c3b",
+      { width: 1800 }
+    ),
+
+    forest: unsplash(
+      "photo-1441974231531-c6227db76b6e",
+      { width: 1600 }
+    ),
+  },
+
+  activities: {
+    match: unsplash(
+      "photo-1574629810360-7efbbe195018",
+      { width: 1400 }
+    ),
+
+    training: unsplash(
+      "photo-1517836357463-d25dfeac3438",
+      { width: 1400 }
+    ),
+
+    outdoor: unsplash(
+      "photo-1551632811-561732d1e306",
+      { width: 1400 }
+    ),
+  },
+
+  collections: {
+    heritage: unsplash("photo-1531415074968-036ba1b575da", { width: 1600 }),
+
+    performance: unsplash(
+      "photo-1517836357463-d25dfeac3438",
+      { width: 1600 }
+    ),
+
+    expedition: unsplash(
+      "photo-1464822759023-fed622ff2c3b",
+      { width: 1600 }
+    ),
+  },
+
+  about: {
+    training: unsplash(
+      "photo-1534438327276-14e5300c3a48",
+      { width: 1600 }
+    ),
+
+    outdoor: unsplash(
+      "photo-1441974231531-c6227db76b6e",
+      { width: 1600 }
+    ),
+  },
+
+  engineering: {
+    cricketBall: {
+      complete:
+        "/images/cricket/anatomy/ball-complete.png",
+
+      leatherLeft:
+        "/images/cricket/anatomy/leather-left.png",
+
+      leatherRight:
+        "/images/cricket/anatomy/leather-right.png",
+
+      seam:
+        "/images/cricket/anatomy/seam.png",
+
+      yarn:
+        "/images/cricket/anatomy/yarn-layer.png",
+
+      core:
+        "/images/cricket/anatomy/cork-core.png",
+    },
+  },
+} as const;
+
+
+==================================================
+FILE: src/data/unsplash.ts
+==================================================
+interface UnsplashOptions {
+  width?: number;
+  height?: number;
+  quality?: number;
+}
+
+export function unsplash(
+  photoId: string,
+  {
+    width = 1200,
+    height,
+    quality = 85,
+  }: UnsplashOptions = {}
+): string {
+  const params = new URLSearchParams({
+    auto: "format",
+    fit: "crop",
+    w: String(width),
+    q: String(quality),
+  });
+
+  if (height) {
+    params.set("h", String(height));
+  }
+
+  return `https://images.unsplash.com/${photoId}?${params.toString()}`;
+}
+
+export function isUnsplashImage(src: string) {
+  return src.startsWith(
+    "https://images.unsplash.com/"
+  );
+}
+
+export function resizeUnsplashImage(
+  src: string,
+  width: number
+): string {
+  if (!isUnsplashImage(src)) {
+    return src;
+  }
+
+  const url = new URL(src);
+
+  const height = Number(url.searchParams.get("h"));
+  const originalWidth = Number(url.searchParams.get("w"));
+  url.searchParams.set("w", String(width));
+  if (height && originalWidth) {
+    url.searchParams.set(
+      "h",
+      String(Math.round(width * height / originalWidth))
+    );
+  }
+
+  return url.toString();
+}
+
+export function getUnsplashSrcSet(
+  src: string
+): string | undefined {
+  if (!isUnsplashImage(src)) {
+    return undefined;
+  }
+
+  const widths = [
+    320,
+    480,
+    640,
+    800,
+    1024,
+    1280,
+    1600,
+    1920,
+  ];
+
+  return widths
+    .map(
+      (width) =>
+        `${resizeUnsplashImage(src, width)} ${width}w`
+    )
+    .join(", ");
+}
+
+
+==================================================
+FILE: src/app/globals.css
+==================================================
+@import "tailwindcss";
+@import "../styles/engineering.css";
+
+@theme {
+  /* Brand palette */
+
+  --color-field-green: #142820;
+  --color-field-green-deep: #0c1b14;
+  --color-field-green-light: #294638;
+
+  --color-field-burgundy: #501c29;
+  --color-field-burgundy-deep: #38121c;
+
+  --color-field-brass: #b49a70;
+  --color-field-brass-dark: #806b48;
+
+  --color-field-black: #171917;
+  --color-field-white: #ffffff;
+  --color-field-silver: #f2f3f2;
+
+  --color-field-muted: #686f69;
+  --color-field-border: #dcdedc;
+  --color-field-surface: #f6f7f6;
+
+  --color-field-leather: #501c29;
+
+  --color-field-success: #34734c;
+  --color-field-error: #a72d36;
+
+  /* Typography */
+
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-heading: "Bodoni Moda", Georgia, serif;
+
+  --font-interface: "Jost", sans-serif;
+
+  --font-body: "Manrope", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-code: "IBM Plex Mono", monospace;
+
+  /* Motion */
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-marquee: marquee 30s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Shared compatibility tokens */
+
+:root {
+  --color-background: #ffffff;
+
+  --color-text: #171917;
+  --color-text-secondary: #535b55;
+
+  --color-black: #171917;
+  --color-white: #ffffff;
+  --color-off-white: #f6f7f6;
+  --color-silver: #f2f3f2;
+
+  --color-surface: #142820;
+  --color-surface-raised: #294638;
+
+  --color-muted: #aab3ad;
+  --color-border: #dcdedc;
+  --color-border-light: #e8eae8;
+
+  --color-accent: #b49a70;
+  --color-accent-hover: #806b48;
+  --color-leather: #501c29;
+
+  /* Layout */
+
+  --container-max: 1680px;
+  --container-narrow: 1120px;
+
+  --page-gutter: clamp(20px, 5vw, 80px);
+
+  --section-spacing: clamp(72px, 9vw, 144px);
+
+  /*
+    Desktop sticky navigation:
+
+    Main wordmark row: 82px
+    Navigation row: 54px
+    Bottom border: 1px
+  */
+
+  --header-height: 137px;
+
+  /* Motion compatibility */
+
+  --ease-standard:
+    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --ease-out:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  --ease-in-out:
+    cubic-bezier(0.76, 0, 0.24, 1);
+
+  --duration-fast: 180ms;
+  --duration-normal: 350ms;
+  --duration-slow: 700ms;
+
+  /* Stacking order */
+
+  --z-base: 1;
+  --z-sticky: 30;
+  --z-header: 50;
+  --z-dropdown: 60;
+  --z-overlay: 80;
+  --z-modal: 100;
+}
+
+/* Base styles */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-height: 100%;
+
+    scroll-behavior: auto;
+
+    scroll-padding-top:
+      calc(var(--header-height) + 16px);
+
+    scrollbar-color: #a8afa9 #ffffff;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+
+    background: var(--color-background);
+    color: var(--color-text);
+
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  main {
+    min-width: 0;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-field-brass-dark);
+    outline-offset: 4px;
+  }
+
+  img,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: var(--color-field-green);
+    color: #ffffff;
+  }
+}
+
+/* Container compatibility utilities */
+
+@utility field-container {
+  width: 100%;
+
+  max-width: var(--container-max);
+
+  margin-inline: auto;
+
+  padding-inline: var(--page-gutter);
+}
+
+@utility field-container-narrow {
+  width: 100%;
+
+  max-width: var(--container-narrow);
+
+  margin-inline: auto;
+
+  padding-inline: var(--page-gutter);
+}
+
+/* Section spacing utilities */
+
+@utility section-spacing {
+  padding-block: var(--section-spacing);
+}
+
+@utility section-spacing-top {
+  padding-top: var(--section-spacing);
+}
+
+@utility section-spacing-bottom {
+  padding-bottom: var(--section-spacing);
+}
+
+/* Surface utilities */
+
+@utility surface-dark {
+  background: var(--color-field-green);
+  color: #ffffff;
+}
+
+@utility surface-black {
+  background: var(--color-field-black);
+  color: #ffffff;
+}
+
+@utility surface-graphite {
+  background: var(--color-field-green-deep);
+  color: #ffffff;
+}
+
+@utility surface-light {
+  background: var(--color-field-silver);
+  color: var(--color-field-black);
+}
+
+@utility surface-white {
+  background: #ffffff;
+  color: var(--color-field-black);
+}
+
+/* Typography utilities */
+
+@utility body-lg {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.8;
+}
+
+@utility body-md {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+@utility body-sm {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+@utility technical-text {
+  font-family: var(--font-mono);
+
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.025em;
+}
+
+/* Scrollbar utility */
+
+@utility hide-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Responsive header */
+
+@media (max-width: 1023px) {
+  :root {
+    --header-height: 73px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 767px) {
+  :root {
+    --page-gutter: 20px;
+    --section-spacing: 72px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -20,7 +20,7 @@ export const aboutContent = {
     paragraphs: [
       "There is something deeply personal about the equipment we choose. The familiar weight of a cricket bat, the grip of a racket, the feel of a ball and the backpack that accompanies us into unfamiliar terrain.",
 
-      "FIELDWORK is a sporting equipment concept built around that relationship. A place to discover equipment, understand its construction and explore the disciplines that bring people together.",
+      "GAMEON is a sporting equipment concept built around that relationship. A place to discover equipment, understand its construction and explore the disciplines that bring people together.",
 
       "Our approach brings traditional sporting culture into a contemporary experience, placing materials, purpose and the pursuit itself at the centre of the conversation.",
     ],

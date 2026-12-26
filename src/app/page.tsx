@@ -4,13 +4,13 @@ import HomePage from
   "@/sections/home/HomePage";
 
 export const metadata: Metadata = {
-  title: "FIELDWORK | Built for the pursuit",
+  title: "GAMEON | Built for the pursuit",
 
   description:
-    "Discover sporting equipment, outdoor essentials, curated collections and interactive craftsmanship experiences at FIELDWORK.",
+    "Discover sporting equipment, outdoor essentials, curated collections and interactive craftsmanship experiences at GAMEON.",
 
   openGraph: {
-    title: "FIELDWORK | Built for the pursuit",
+    title: "GAMEON | Built for the pursuit",
 
     description:
       "Equipment for sport, training and outdoor pursuits.",

@@ -188,7 +188,7 @@ export default function ProductSpecifications({
           <p>
             Specifications and prices are
             illustrative catalogue information
-            for the FIELDWORK demonstration.
+            for the GAMEON demonstration.
           </p>
         </div>
       </details>

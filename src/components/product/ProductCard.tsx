@@ -7,7 +7,6 @@ import WishlistButton from "./WishlistButton";
 import CampaignImage from
   "@/components/shared/CampaignImage";
 
-import { isUnsplashImage } from "@/data/unsplash";
 import { cn } from "@/lib/utils";
 
 import type { Product } from "@/types/product";
@@ -21,7 +20,7 @@ export default function ProductCard({
 }: ProductCardProps) {
   const image = product.images[0] ?? "";
 
-  const isRemoteImage = isUnsplashImage(image);
+  
 
   return (
     <article className="group min-w-0">
@@ -30,7 +29,7 @@ export default function ProductCard({
       <div
         className="
           relative isolate
-          aspect-[4/5]
+          aspect-square
           overflow-hidden
           bg-field-silver
         "
@@ -45,11 +44,7 @@ export default function ProductCard({
               src={image}
               alt={product.name}
               background="transparent"
-              fit={
-                isRemoteImage
-                  ? "cover"
-                  : "contain"
-              }
+              fit="contain"
               sizes="
                 (max-width: 640px) 50vw,
                 (max-width: 1024px) 33vw,
@@ -61,12 +56,9 @@ export default function ProductCard({
                   object-center
                   transition-transform
                   duration-700
-                  group-hover:scale-105
+                  
                   motion-reduce:transform-none
-                `,
-                isRemoteImage
-                  ? "p-0"
-                  : "p-5 sm:p-8 lg:p-12"
+                `, "p-0"
               )}
             />
           ) : (

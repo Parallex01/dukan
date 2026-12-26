@@ -26,7 +26,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    default: `${siteConfig.name} â€” ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,
   },
 
@@ -42,11 +42,11 @@ export const metadata: Metadata = {
     "cricket ball",
     "cricket helmet",
     "outdoor equipment",
-    "FIELDWORK",
+    "GAMEON",
   ],
 
   openGraph: {
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: `${siteConfig.name} â€” ${siteConfig.tagline}`,
     description: siteConfig.description,
     siteName: siteConfig.name,
     locale: "en_IN",

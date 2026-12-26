@@ -1,4 +1,3 @@
-import { unsplash } from "@/data/unsplash";
 import type { Product } from "@/types/product";
 
 export const badmintonProducts: Product[] = [
@@ -13,7 +12,7 @@ export const badmintonProducts: Product[] = [
     description:
       "A badminton racket with a slender shaft, lightweight frame concept and textured handle.",
     images: [
-      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+      "/images/products/badminton/feather-racket.webp",
     ],
     imageReady: true,
     material: "Carbon composite",
@@ -40,7 +39,7 @@ export const badmintonProducts: Product[] = [
     description:
       "A tube of traditionally constructed feather shuttlecocks with shaped cork-based heads.",
     images: [
-      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+      "/images/products/badminton/shuttlecocks.webp",
     ],
     imageReady: true,
     material: "Feather and cork",
@@ -67,7 +66,7 @@ export const badmintonProducts: Product[] = [
     description:
       "Indoor court shoes with breathable textile panels, a shaped midsole and rubber outsole.",
     images: [
-      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+      "/images/products/badminton/indoor-shoes.webp",
     ],
     imageReady: true,
     material: "Mesh and rubber",
@@ -97,7 +96,7 @@ export const badmintonProducts: Product[] = [
     description:
       "A streamlined badminton equipment bag with separate racket and accessory compartments.",
     images: [
-      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+      "/images/products/badminton/feather-bag.webp",
     ],
     imageReady: true,
     material: "Woven nylon",

@@ -67,7 +67,7 @@ export default function EngineeringPage() {
               </p>
 
               <p>
-                FIELDWORK brings those decisions
+                GAMEON brings those decisions
                 into focus. Our engineering studios
                 are designed to make equipment
                 construction more accessible through

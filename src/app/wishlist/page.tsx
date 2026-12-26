@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Wishlist",
 
   description:
-    "Discover and revisit your favourite FIELDWORK sporting and outdoor equipment.",
+    "Discover and revisit your favourite GAMEON sporting and outdoor equipment.",
 
   robots: {
     index: false,

@@ -136,7 +136,7 @@ export const useCartStore = create<CartStore>()(
     }),
 
     {
-      name: "fieldwork-cart-v1",
+      name: "gameon-cart-v1",
     }
   )
 );

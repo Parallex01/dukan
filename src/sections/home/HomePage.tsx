@@ -1,25 +1,20 @@
 ﻿import Hero from "./Hero";
 
-import SportsCategories from
-  "./SportsCategories";
+import SportsCategories from "./SportsCategories";
 
-import FeaturedEquipment from
-  "./FeaturedEquipment";
+import FeaturedEquipment from "./FeaturedEquipment";
 
-import OutdoorAdventure from
-  "./OutdoorAdventure";
+import CustomStudioPreview from "./CustomStudioPreview";
 
-import ShopByActivity from
-  "./ShopByActivity";
+import OutdoorAdventure from "./OutdoorAdventure";
 
-import BrandPhilosophy from
-  "./BrandPhilosophy";
+import ShopByActivity from "./ShopByActivity";
 
-import HomeCollections from
-  "./HomeCollections";
+import BrandPhilosophy from "./BrandPhilosophy";
 
-import HomeNewsletter from
-  "./HomeNewsletter";
+import HomeCollections from "./HomeCollections";
+
+import HomeNewsletter from "./HomeNewsletter";
 
 export default function HomePage() {
   return (
@@ -36,6 +31,8 @@ export default function HomePage() {
       <SportsCategories />
 
       <FeaturedEquipment />
+
+      <CustomStudioPreview />
 
       <OutdoorAdventure />
 

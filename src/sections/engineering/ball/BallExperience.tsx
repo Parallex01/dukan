@@ -977,7 +977,7 @@ export default function BallExperience() {
         "
       >
         <span>
-          FIELDWORK ENGINEERING STUDIO
+          GAMEON ENGINEERING STUDIO
         </span>
 
         <span>

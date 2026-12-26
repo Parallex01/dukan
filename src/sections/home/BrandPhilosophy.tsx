@@ -77,7 +77,7 @@ export default function BrandPhilosophy() {
               variant="light-outline"
               size="lg"
             >
-              Discover FIELDWORK
+              Discover GAMEON
             </Button>
           </div>
 

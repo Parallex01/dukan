@@ -1,4 +1,3 @@
-import { unsplash } from "@/data/unsplash";
 import type { Product } from "@/types/product";
 
 export const outdoorProducts: Product[] = [
@@ -13,7 +12,7 @@ export const outdoorProducts: Product[] = [
     description:
       "An outdoor backpack with multiple storage compartments, adjustable shoulder straps and a structured carrying system.",
     images: [
-      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+      "/images/products/outdoor/expedition-backpack.webp",
     ],
     imageReady: true,
     material: "Ripstop nylon",
@@ -41,7 +40,7 @@ export const outdoorProducts: Product[] = [
     description:
       "Outdoor boots with a textured upper, padded ankle collar and deeply patterned rubber outsole.",
     images: [
-      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+      "/images/products/outdoor/terrain-boots.webp",
     ],
     imageReady: true,
     material: "Leather and textile",
@@ -71,7 +70,7 @@ export const outdoorProducts: Product[] = [
     description:
       "A dome-style camping tent concept with a lightweight pole structure, mesh ventilation panels and integrated groundsheet.",
     images: [
-      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+      "/images/products/outdoor/expedition-tent.webp",
     ],
     imageReady: true,
     material: "Polyester and aluminium",
@@ -99,7 +98,7 @@ export const outdoorProducts: Product[] = [
     description:
       "A pair of telescopic trekking poles with contoured handles, adjustable wrist straps and segmented shafts.",
     images: [
-      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+      "/images/products/outdoor/trekking-poles.webp",
     ],
     imageReady: true,
     material: "Aluminium and cork",

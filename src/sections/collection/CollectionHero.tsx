@@ -555,7 +555,7 @@ export default function CollectionHero({
                 md:text-4xl
               "
             >
-              FIELDWORK
+              GAMEON
             </p>
 
             <p

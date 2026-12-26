@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Collections",
 
   description:
-    "Explore the Heritage, Performance and Expedition collections from FIELDWORK. Equipment for sporting tradition, training and outdoor adventure.",
+    "Explore the Heritage, Performance and Expedition collections from GAMEON. Equipment for sporting tradition, training and outdoor adventure.",
 };
 
 export default function Page() {

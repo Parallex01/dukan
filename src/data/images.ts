@@ -6,7 +6,7 @@ export const images = {
   },
 
   categories: {
-    cricket: unsplash("photo-1531415074968-036ba1b575da", { width: 1400 }),
+    cricket: "/images/categories/cricket.webp",
 
     football: unsplash(
       "photo-1517466787929-bc90951d0974",
@@ -60,8 +60,8 @@ export const images = {
 
   activities: {
     match: unsplash(
-      "photo-1574629810360-7efbbe195018",
-      { width: 1400 }
+      "photo-1517466787929-bc90951d0974",
+      { width: 1600 }
     ),
 
     training: unsplash(

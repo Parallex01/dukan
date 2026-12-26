@@ -1,4 +1,3 @@
-import { unsplash } from "@/data/unsplash";
 import { images } from "./images";
 
 export const homeImages = {
@@ -78,7 +77,7 @@ export const featuredEquipment = [
     description: "English willow cricket bat",
     price: 8499,
     image:
-      unsplash("photo-1531415074968-036ba1b575da", { width: 1200 }),
+      "/images/products/cricket/heritage-willow-bat.webp",
     href:
       "/shop/?category=cricket&search=bat",
   },
@@ -90,7 +89,7 @@ export const featuredEquipment = [
     description: "Graphite tennis racket",
     price: 6499,
     image:
-      unsplash("photo-1595435934249-5df7ed86e1c0", { width: 1200 }),
+      "/images/products/tennis/heritage-racket.webp",
     href:
       "/shop/?category=tennis&search=racket",
   },
@@ -102,7 +101,7 @@ export const featuredEquipment = [
     description: "Panelled match football",
     price: 2499,
     image:
-      unsplash("photo-1574629810360-7efbbe195018", { width: 1200 }),
+      "/images/products/football/heritage-football.webp",
     href:
       "/shop/?category=football&search=football",
   },
@@ -114,7 +113,7 @@ export const featuredEquipment = [
     description: "Outdoor equipment backpack",
     price: 4999,
     image:
-      unsplash("photo-1551632811-561732d1e306", { width: 1200 }),
+      "/images/products/outdoor/expedition-backpack.webp",
     href:
       "/shop/?category=outdoor-adventure&search=backpack",
   },
@@ -126,7 +125,7 @@ export const featuredEquipment = [
     description: "Lightweight badminton racket",
     price: 3299,
     image:
-      unsplash("photo-1626224583764-f87db24ac4ea", { width: 1200 }),
+      "/images/products/badminton/feather-racket.webp",
     href:
       "/shop/?category=badminton&search=racket",
   },
@@ -138,7 +137,7 @@ export const featuredEquipment = [
     description: "Textured training basketball",
     price: 1899,
     image:
-      unsplash("photo-1546519638-68e109498ffc", { width: 1200 }),
+      "/images/products/basketball/court-basketball.webp",
     href:
       "/shop/?category=basketball&search=basketball",
   },

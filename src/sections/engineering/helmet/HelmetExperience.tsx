@@ -1067,7 +1067,7 @@ export default function HelmetExperience() {
         "
       >
         <span>
-          FIELDWORK ENGINEERING STUDIO
+          GAMEON ENGINEERING STUDIO
         </span>
 
         <span>

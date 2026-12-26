@@ -1145,7 +1145,7 @@ export default function BatExperience() {
         "
       >
         <span>
-          FIELDWORK ENGINEERING STUDIO
+          GAMEON ENGINEERING STUDIO
         </span>
 
         <span>

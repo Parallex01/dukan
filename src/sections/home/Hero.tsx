@@ -240,7 +240,7 @@ export default function Hero() {
             lg:object-[center_58%]
           "
           priority
-          placeholderLabel="FIELDWORK"
+          placeholderLabel="GAMEON"
         />
       </div>
 

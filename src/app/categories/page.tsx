@@ -7,10 +7,10 @@ export const metadata: Metadata = {
   title: "Sports & Activities",
 
   description:
-    "Explore cricket, football, tennis, basketball, badminton, fitness and outdoor adventure equipment at FIELDWORK.",
+    "Explore cricket, football, tennis, basketball, badminton, fitness and outdoor adventure equipment at GAMEON.",
 
   openGraph: {
-    title: "Sports & Activities | FIELDWORK",
+    title: "Sports & Activities | GAMEON",
 
     description:
       "Find your pursuit across grounds, courts, training spaces and open landscapes.",

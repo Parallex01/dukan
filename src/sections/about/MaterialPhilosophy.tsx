@@ -487,7 +487,7 @@ function MaterialDrawing({
           </text>
 
           <text x="25" y="480">
-            FIELDWORK STUDY
+            GAMEON STUDY
           </text>
 
           <text

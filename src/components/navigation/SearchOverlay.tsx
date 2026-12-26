@@ -119,7 +119,7 @@ export default function SearchOverlay({
               sm:text-3xl
             "
           >
-            FIELDWORK
+            GAMEON
           </span>
 
           <button

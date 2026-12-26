@@ -47,7 +47,7 @@ export const useWishlistStore =
       }),
 
       {
-        name: "fieldwork-wishlist-v1",
+        name: "gameon-wishlist-v1",
       }
     )
   );
